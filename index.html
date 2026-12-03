@@ -19,8 +19,41 @@
   --sin:#c0392b; --cos:#1f6fb2;
   --def:#1f6fb2; --idea:#8c3a14; --sum:#2e7d4f;
   --ui:"Be Vietnam Pro",system-ui,sans-serif; --serif:"EB Garamond",Georgia,"Times New Roman",serif;
-  --pw:420px; --ph:600px; --fs:17px;
+  --pw:420px; --ph:600px; --fs:17px; --tex:none;
 }
+/* ---------- Kiểu giấy ---------- */
+/* Giấy cũ ngả vàng: thớ giấy, vết ố, mép sẫm */
+[data-paper=aged]{
+  --paper:#ead8a8; --paper2:#e0ca93; --ink:#3a2c17; --muted:#7a6542; --line:#c4a76c; --accent:#7a3410;
+  --tex:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(122,78,18,.30) 100%),
+        radial-gradient(circle at 16% 84%,rgba(140,92,28,.20) 0,rgba(140,92,28,.10) 5%,rgba(0,0,0,0) 9%),
+        radial-gradient(circle at 82% 12%,rgba(140,92,28,.16) 0,rgba(0,0,0,0) 6%),
+        radial-gradient(circle at 70% 76%,rgba(150,100,35,.10) 0,rgba(0,0,0,0) 4%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme=night][data-paper=aged]{--paper:#2a2216;--paper2:#231c12;--ink:#e3d2ab;--muted:#a48e66;--line:#4a3d27;--accent:#e0a064;
+  --tex:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .5 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* Giấy học trò: giấy trắng, dòng kẻ xanh, ô ly mờ, lề đỏ */
+[data-paper=school]{
+  --paper:#fdfdfa; --paper2:#eef3fb; --ink:#1c2740; --muted:#5f6b85; --line:#b8c8e4; --accent:#b0322a;
+  --rule:calc(var(--fs)*1.5);
+  --tex:linear-gradient(to right,rgba(0,0,0,0) calc(var(--pw)*.07),rgba(214,58,58,.55) calc(var(--pw)*.07),rgba(214,58,58,.55) calc(var(--pw)*.07 + 1.5px),rgba(0,0,0,0) calc(var(--pw)*.07 + 1.5px)),
+        repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule) - 1px),rgba(80,125,200,.38) calc(var(--rule) - 1px),rgba(80,125,200,.38) var(--rule)),
+        repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4)),
+        repeating-linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4));
+}
+[data-theme=night][data-paper=school]{--paper:#171c26;--paper2:#1e2533;--ink:#dfe6f3;--muted:#8d9ab3;--line:#33405a;--accent:#ef7a6e;
+  --tex:linear-gradient(to right,rgba(0,0,0,0) calc(var(--pw)*.07),rgba(239,110,100,.35) calc(var(--pw)*.07),rgba(239,110,100,.35) calc(var(--pw)*.07 + 1.5px),rgba(0,0,0,0) calc(var(--pw)*.07 + 1.5px)),
+        repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule) - 1px),rgba(110,150,220,.22) calc(var(--rule) - 1px),rgba(110,150,220,.22) var(--rule));}
+[data-paper=school] .page-body{line-height:1.5}
+.swatches{display:flex;gap:8px;margin:14px 0 4px}
+.sw{flex:1;border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:none;color:var(--ink);font-size:12px;text-align:center}
+.sw.on{border-color:var(--accent)}
+.sw i{display:block;height:46px}
+.sw span{display:block;padding:4px 2px;background:var(--paper)}
+.sw[data-pp=cream] i{background:#f8f2e4}
+.sw[data-pp=aged] i{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(122,78,18,.4) 100%),radial-gradient(circle at 25% 75%,rgba(140,92,28,.3) 0,rgba(0,0,0,0) 14%),#ead8a8}
+.sw[data-pp=school] i{background:linear-gradient(to right,rgba(0,0,0,0) 12px,rgba(214,58,58,.6) 12px,rgba(214,58,58,.6) 13.5px,rgba(0,0,0,0) 13.5px),repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 10px,rgba(80,125,200,.45) 10px 11px),#fdfdfa}
 [data-theme=night]{
   --desk:#0f0e0c; --desk2:#080706;
   --paper:#1f1d19; --paper2:#191714; --ink:#e6dcc8; --muted:#9a8f7c; --line:#3a352c;
@@ -52,9 +85,9 @@ button{font:inherit;cursor:pointer}
 .book{position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2600px}
 .book.single{width:var(--pw)}
 .page{position:absolute;top:0;width:var(--pw);height:var(--ph);background:var(--paper);overflow:hidden;color:var(--ink)}
-.page.left{left:0;border-radius:6px 0 0 6px;box-shadow:-8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to left,rgba(0,0,0,.13),rgba(0,0,0,0) 7%),var(--paper)}
-.page.right{left:var(--pw);border-radius:0 6px 6px 0;box-shadow:8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to right,rgba(0,0,0,.15),rgba(0,0,0,0) 7%),var(--paper)}
-.book.single .page{left:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4);background:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,0) 4%),var(--paper)}
+.page.left{left:0;border-radius:6px 0 0 6px;box-shadow:-8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to left,rgba(0,0,0,.13),rgba(0,0,0,0) 7%),var(--tex),var(--paper)}
+.page.right{left:var(--pw);border-radius:0 6px 6px 0;box-shadow:8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to right,rgba(0,0,0,.15),rgba(0,0,0,0) 7%),var(--tex),var(--paper)}
+.book.single .page{left:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4);background:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,0) 4%),var(--tex),var(--paper)}
 .page.void{visibility:hidden}
 .leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:20;will-change:transform}
 .leaf.go{transition:transform .75s cubic-bezier(.45,.05,.25,1)}
@@ -205,6 +238,7 @@ figcaption{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted
 [data-theme=night] .btn.pri{background:#b4572a;border-color:#b4572a;color:#fff}
 .dmain{display:grid;grid-template-columns:320px 1fr;gap:18px;padding:18px;max-width:1300px;margin:0 auto}
 @media (max-width:860px){.dmain{grid-template-columns:1fr}}
+@media (max-width:520px){#bPrev,#bNext{display:none}.bar{gap:4px;padding:0 6px}.ib{min-width:34px;padding:0 6px}}
 .card{background:#fff;border:1px solid #e2d9c8;border-radius:12px;padding:14px;margin-bottom:14px}
 [data-theme=night] .card{background:#1d1a17;border-color:#3a342c}
 .card h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8c3a14}
@@ -246,7 +280,8 @@ details.gh summary{cursor:pointer;font-weight:600}
     <div class="ttl"><span id="tTitle">Toán Học Sống</span><small id="tPage"></small></div>
     <button class="ib" id="bNext" title="Trang sau">›</button>
     <button class="ib" id="bFont" title="Cỡ chữ">Aa</button>
-    <button class="ib" id="bTheme" title="Nền giấy / ban đêm">◐</button>
+    <button class="ib" id="bTheme" title="Ban ngày / ban đêm">◐</button>
+    <button class="ib" id="bPaper" title="Kiểu giấy">▤</button>
     <button class="ib" id="bSound" title="Tiếng lật trang">🔊</button>
   </div>
   <div class="progress"><i id="prog"></i></div>
@@ -274,7 +309,7 @@ details.gh summary{cursor:pointer;font-weight:600}
 <div id="measure"></div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
-<script type="application/json" id="default-book">{"title": "Toán Học Sống", "subtitle": "Sách toán sống thời AI", "author": "S.S. DUYMT · Dr.rer.nat Mai Thế Duy", "tagline": "Một cuốn sách không bao giờ viết xong — mỗi bài mới là một trang mới.", "updated": "2026-12-03", "chapters": [{"id": "loi-ngo", "kicker": "Lời ngỏ", "title": "Cuốn sách lớn lên cùng người đọc", "date": "2026-12-03", "summary": "", "blocks": [{"type": "text", "md": "Các em thân mến,\n\nĐây là một **cuốn sách sống**. Nó không in một lần rồi nằm yên trên giá. Mỗi khi thầy có một bài giảng mới, một câu hỏi mới hay một bản ghi âm mới, cuốn sách sẽ dày thêm vài trang.\n\nCác em đọc nó như đọc một cuốn sách thật: lật từng trang, dừng lại ở những câu hỏi, bấm vào để nghe lời giảng hay xem video, và tự tay xoay những hình vẽ chuyển động.\n\nToán học không phải là những công thức để thuộc lòng. Toán học là **cách nhìn thấy bản chất** đằng sau những công thức ấy. Mong cuốn sách này giúp các em nhìn thấy điều đó."}, {"type": "note", "style": "idea", "title": "Cách đọc sách", "md": "- Chạm vào mép phải trang (hoặc phím →) để lật sang trang sau, mép trái để lật lại — nghe cả tiếng giấy sột soạt.\n- Nút ☰ mở Mục lục; nút **Aa** đổi cỡ chữ; nút ◐ đổi nền giấy / ban đêm; nút 🔊 bật tắt tiếng lật trang.\n- Bấm nút ▶ trên thẻ ♪ để nghe ngay trong trang, kéo thanh trượt để tua; bấm thẻ ▶ để xem video; bấm *Xem gợi ý* để mở lời giải."}]}, {"id": "ham-sin-cos", "title": "Hàm sin và hàm cos — bóng của một chuyển động quay", "date": "2026-12-03", "summary": "Từ câu vè «Sin đi học, Cos không hư» đến bản chất: sin và cos là phép chiếu của chuyển động quay xuống không gian một chiều.", "blocks": [{"type": "text", "md": "Chào các em. Hôm nay thầy giảng cho các em về **hàm sin** và **hàm cos** — hai viên gạch nền móng của toàn bộ lượng giác. Thầy sẽ đi từ điều quen thuộc nhất mà các em đã học, rồi đi sâu xuống bản chất của chúng."}, {"type": "audio", "url": "https://voca.ro/1eNfhwToIo0A", "caption": "Nghe bản ghi âm bài giảng"}, {"type": "text", "md": "## 1. Định nghĩa quen thuộc: trong tam giác vuông\nKhi mới làm quen với lượng giác, sin và cos được định nghĩa dựa trên **tam giác vuông**. Với một góc nhọn $\\alpha$ của tam giác vuông:\n$$\\sin\\alpha = \\frac{\\text{cạnh đối}}{\\text{cạnh huyền}}, \\qquad \\cos\\alpha = \\frac{\\text{cạnh kề}}{\\text{cạnh huyền}}.$$"}, {"type": "note", "style": "def", "title": "Câu vè ghi nhớ", "md": "- **Sin đi học**: chữ *đ*‑*h* nhắc ta *đối* chia *huyền*.\n- **Cos không hư**: chữ *k*‑*h* nhắc ta *kề* chia *huyền*.\n- **Tan đoàn kết**: *đối* chia *kề*.\n- **Cot kết đoàn**: *kề* chia *đối*."}, {"type": "text", "md": "Tan và cot được suy ra từ sin và cos:\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}, \\qquad \\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}.$$\nĐó là bốn hàm lượng giác cơ bản."}, {"type": "question", "label": "Câu hỏi suy ngẫm", "q": "Trong một tam giác vuông, góc nhọn $\\alpha$ có thể lớn đến bao nhiêu? Vậy nếu chỉ dùng định nghĩa này, $\\sin 120^\\circ$ hay $\\cos 400^\\circ$ có nghĩa gì không?", "a": "Góc nhọn của tam giác vuông luôn nhỏ hơn $90^\\circ$. Vì vậy định nghĩa bằng tam giác vuông chỉ nói được về những góc từ $0^\\circ$ đến $90^\\circ$. Với $120^\\circ$, $400^\\circ$ hay một góc âm, không có tam giác vuông nào chứa chúng — ta cần một định nghĩa **rộng hơn** và **sâu hơn**."}, {"type": "text", "md": "## 2. Bản chất: phép chiếu của một chuyển động quay\nKhi góc không còn là góc trong tam giác nữa, định nghĩa cũ trở nên khó trình bày. Lý do là bản chất của sin và cos **không nằm ở tam giác**."}, {"type": "note", "style": "idea", "title": "Ý tưởng cốt lõi", "md": "Sin và cos là **phép chiếu của một chuyển động quay xuống không gian một chiều**."}, {"type": "text", "md": "Hãy tưởng tượng một điểm $M$ chạy vòng quanh một đường tròn tâm $O$. Người ta **chuẩn hóa** đường tròn ấy có bán kính bằng $1$ — gọi là **đường tròn đơn vị** — để khi chia tỉ lệ thì mọi thứ trở nên đơn giản: cạnh huyền $OM$ luôn bằng $1$, nên tỉ số chính là độ dài.\n- **cos α** là *cái bóng* của điểm $M$ chiếu xuống **trục hoành**.\n- **sin α** là *cái bóng* của điểm $M$ chiếu lên **trục tung**.\n\nNói gọn lại: $M = (\\cos\\alpha,\\ \\sin\\alpha)$."}, {"type": "widget", "name": "unit-circle", "caption": "Kéo thanh trượt hoặc bấm ▶ để điểm M quay. Hãy nhìn hai cái bóng: bóng đỏ trên trục tung là sin, bóng xanh trên trục hoành là cos."}, {"type": "text", "md": "## 3. Quay bao nhiêu độ cũng được\nVì đây là một chuyển động quay, điểm $M$ có thể quay mãi, rất nhiều vòng. Quay $360^\\circ$ là đúng một vòng: $M$ trở về điểm xuất phát, nên\n$$\\cos 360^\\circ = 1, \\qquad \\sin 360^\\circ = 0.$$\nQuay tiếp thì hai cái bóng lặp lại y như cũ:\n$$\\sin(\\alpha + 360^\\circ) = \\sin\\alpha, \\qquad \\cos(\\alpha + 360^\\circ) = \\cos\\alpha.$$\nQuay ngược chiều kim đồng hồ ta được góc dương, quay cùng chiều kim đồng hồ ta được góc âm. Góc bao nhiêu độ cũng được — và góc nào cũng có sin, có cos.\n\nVới góc nhọn, định nghĩa mới **trùng khớp** với định nghĩa cũ: hạ $MH$ vuông góc với trục hoành, tam giác $OMH$ vuông tại $H$ có cạnh huyền $OM = 1$, nên «đối trên huyền» chính là $MH = \\sin\\alpha$. Đường tròn đơn vị không thay thế tam giác vuông — nó **mở rộng** tam giác vuông."}, {"type": "text", "md": "## 4. Tan và cot vẫn như thế\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}\\quad (\\cos\\alpha \\neq 0),$$\n$$\\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}\\quad (\\sin\\alpha \\neq 0).$$\nNền tảng cơ bản là **sin và cos**. Tan và cot chỉ là tỉ số giữa hai cái bóng."}, {"type": "question", "label": "Câu hỏi", "q": "Vì sao $\\tan 90^\\circ$ không xác định?", "a": "Ở góc $90^\\circ$, điểm $M$ nằm ở đỉnh đường tròn, cái bóng của nó trên trục hoành thu về điểm $O$: $\\cos 90^\\circ = 0$. Khi đó $\\tan 90^\\circ = \\dfrac{\\sin 90^\\circ}{\\cos 90^\\circ}$ là phép chia cho $0$, nên không xác định."}, {"type": "question", "label": "Câu hỏi khám phá", "q": "Nhìn tam giác vuông $OMH$ trong đường tròn đơn vị và nhớ lại định lí Pythagore: em tìm được hệ thức nào giữa $\\sin\\alpha$ và $\\cos\\alpha$? Hệ thức ấy có còn đúng khi $\\alpha = 400^\\circ$ không?", "a": "Điểm $M = (\\cos\\alpha, \\sin\\alpha)$ luôn nằm trên đường tròn bán kính $1$, tức là $x^2 + y^2 = 1$. Do đó\n$$\\sin^2\\alpha + \\cos^2\\alpha = 1$$\nđúng với **mọi** góc $\\alpha$, kể cả $400^\\circ$ — vì dù quay bao nhiêu vòng, $M$ vẫn ở trên đường tròn."}, {"type": "note", "style": "sum", "title": "Tổng kết", "md": "- Định nghĩa cũ: tỉ số các cạnh trong tam giác vuông — chỉ dùng được cho góc nhọn.\n- Bản chất: sin, cos là **bóng của chuyển động quay** trên đường tròn đơn vị, chiếu lên trục tung và xuống trục hoành.\n- Nhờ vậy góc nào cũng có sin, cos; chúng lặp lại sau mỗi vòng $360^\\circ$.\n- $\\tan = \\sin/\\cos$, $\\cot = \\cos/\\sin$ — nền tảng vẫn là sin và cos."}, {"type": "text", "md": "Bài giảng hôm nay kết thúc tại đây. Hẹn gặp lại các em ở trang tiếp theo của cuốn sách."}]}]}</script>
+<script type="application/json" id="default-book">{"title": "Toán Học Sống", "subtitle": "Sách toán sống thời AI", "author": "S.S. DUYMT · Dr.rer.nat Mai Thế Duy", "tagline": "Một cuốn sách không bao giờ viết xong — mỗi bài mới là một trang mới.", "paper": "cream", "updated": "2026-12-03", "chapters": [{"id": "loi-ngo", "kicker": "Lời ngỏ", "title": "Cuốn sách lớn lên cùng người đọc", "date": "2026-12-03", "summary": "", "blocks": [{"type": "text", "md": "Các em thân mến,\n\nĐây là một **cuốn sách sống**. Nó không in một lần rồi nằm yên trên giá. Mỗi khi thầy có một bài giảng mới, một câu hỏi mới hay một bản ghi âm mới, cuốn sách sẽ dày thêm vài trang.\n\nCác em đọc nó như đọc một cuốn sách thật: lật từng trang, dừng lại ở những câu hỏi, bấm vào để nghe lời giảng hay xem video, và tự tay xoay những hình vẽ chuyển động.\n\nToán học không phải là những công thức để thuộc lòng. Toán học là **cách nhìn thấy bản chất** đằng sau những công thức ấy. Mong cuốn sách này giúp các em nhìn thấy điều đó."}, {"type": "note", "style": "idea", "title": "Cách đọc sách", "md": "- Chạm vào mép phải trang (hoặc phím →) để lật sang trang sau, mép trái để lật lại — nghe cả tiếng giấy sột soạt.\n- Nút ☰ mở Mục lục; nút **Aa** đổi cỡ chữ; nút ▤ chọn kiểu giấy (kem, giấy cũ ngả vàng, giấy học trò); nút ◐ đổi ngày / đêm; nút 🔊 bật tắt tiếng lật trang.\n- Bấm nút ▶ trên thẻ ♪ để nghe ngay trong trang, kéo thanh trượt để tua; bấm thẻ ▶ để xem video; bấm *Xem gợi ý* để mở lời giải."}]}, {"id": "ham-sin-cos", "title": "Hàm sin và hàm cos — bóng của một chuyển động quay", "date": "2026-12-03", "summary": "Từ câu vè «Sin đi học, Cos không hư» đến bản chất: sin và cos là phép chiếu của chuyển động quay xuống không gian một chiều.", "blocks": [{"type": "text", "md": "Chào các em. Hôm nay thầy giảng cho các em về **hàm sin** và **hàm cos** — hai viên gạch nền móng của toàn bộ lượng giác. Thầy sẽ đi từ điều quen thuộc nhất mà các em đã học, rồi đi sâu xuống bản chất của chúng."}, {"type": "audio", "url": "https://voca.ro/1eNfhwToIo0A", "caption": "Nghe bản ghi âm bài giảng"}, {"type": "text", "md": "## 1. Định nghĩa quen thuộc: trong tam giác vuông\nKhi mới làm quen với lượng giác, sin và cos được định nghĩa dựa trên **tam giác vuông**. Với một góc nhọn $\\alpha$ của tam giác vuông:\n$$\\sin\\alpha = \\frac{\\text{cạnh đối}}{\\text{cạnh huyền}}, \\qquad \\cos\\alpha = \\frac{\\text{cạnh kề}}{\\text{cạnh huyền}}.$$"}, {"type": "note", "style": "def", "title": "Câu vè ghi nhớ", "md": "- **Sin đi học**: chữ *đ*‑*h* nhắc ta *đối* chia *huyền*.\n- **Cos không hư**: chữ *k*‑*h* nhắc ta *kề* chia *huyền*.\n- **Tan đoàn kết**: *đối* chia *kề*.\n- **Cot kết đoàn**: *kề* chia *đối*."}, {"type": "text", "md": "Tan và cot được suy ra từ sin và cos:\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}, \\qquad \\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}.$$\nĐó là bốn hàm lượng giác cơ bản."}, {"type": "question", "label": "Câu hỏi suy ngẫm", "q": "Trong một tam giác vuông, góc nhọn $\\alpha$ có thể lớn đến bao nhiêu? Vậy nếu chỉ dùng định nghĩa này, $\\sin 120^\\circ$ hay $\\cos 400^\\circ$ có nghĩa gì không?", "a": "Góc nhọn của tam giác vuông luôn nhỏ hơn $90^\\circ$. Vì vậy định nghĩa bằng tam giác vuông chỉ nói được về những góc từ $0^\\circ$ đến $90^\\circ$. Với $120^\\circ$, $400^\\circ$ hay một góc âm, không có tam giác vuông nào chứa chúng — ta cần một định nghĩa **rộng hơn** và **sâu hơn**."}, {"type": "text", "md": "## 2. Bản chất: phép chiếu của một chuyển động quay\nKhi góc không còn là góc trong tam giác nữa, định nghĩa cũ trở nên khó trình bày. Lý do là bản chất của sin và cos **không nằm ở tam giác**."}, {"type": "note", "style": "idea", "title": "Ý tưởng cốt lõi", "md": "Sin và cos là **phép chiếu của một chuyển động quay xuống không gian một chiều**."}, {"type": "text", "md": "Hãy tưởng tượng một điểm $M$ chạy vòng quanh một đường tròn tâm $O$. Người ta **chuẩn hóa** đường tròn ấy có bán kính bằng $1$ — gọi là **đường tròn đơn vị** — để khi chia tỉ lệ thì mọi thứ trở nên đơn giản: cạnh huyền $OM$ luôn bằng $1$, nên tỉ số chính là độ dài.\n- **cos α** là *cái bóng* của điểm $M$ chiếu xuống **trục hoành**.\n- **sin α** là *cái bóng* của điểm $M$ chiếu lên **trục tung**.\n\nNói gọn lại: $M = (\\cos\\alpha,\\ \\sin\\alpha)$."}, {"type": "widget", "name": "unit-circle", "caption": "Kéo thanh trượt hoặc bấm ▶ để điểm M quay. Hãy nhìn hai cái bóng: bóng đỏ trên trục tung là sin, bóng xanh trên trục hoành là cos."}, {"type": "text", "md": "## 3. Quay bao nhiêu độ cũng được\nVì đây là một chuyển động quay, điểm $M$ có thể quay mãi, rất nhiều vòng. Quay $360^\\circ$ là đúng một vòng: $M$ trở về điểm xuất phát, nên\n$$\\cos 360^\\circ = 1, \\qquad \\sin 360^\\circ = 0.$$\nQuay tiếp thì hai cái bóng lặp lại y như cũ:\n$$\\sin(\\alpha + 360^\\circ) = \\sin\\alpha, \\qquad \\cos(\\alpha + 360^\\circ) = \\cos\\alpha.$$\nQuay ngược chiều kim đồng hồ ta được góc dương, quay cùng chiều kim đồng hồ ta được góc âm. Góc bao nhiêu độ cũng được — và góc nào cũng có sin, có cos.\n\nVới góc nhọn, định nghĩa mới **trùng khớp** với định nghĩa cũ: hạ $MH$ vuông góc với trục hoành, tam giác $OMH$ vuông tại $H$ có cạnh huyền $OM = 1$, nên «đối trên huyền» chính là $MH = \\sin\\alpha$. Đường tròn đơn vị không thay thế tam giác vuông — nó **mở rộng** tam giác vuông."}, {"type": "text", "md": "## 4. Tan và cot vẫn như thế\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}\\quad (\\cos\\alpha \\neq 0),$$\n$$\\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}\\quad (\\sin\\alpha \\neq 0).$$\nNền tảng cơ bản là **sin và cos**. Tan và cot chỉ là tỉ số giữa hai cái bóng."}, {"type": "question", "label": "Câu hỏi", "q": "Vì sao $\\tan 90^\\circ$ không xác định?", "a": "Ở góc $90^\\circ$, điểm $M$ nằm ở đỉnh đường tròn, cái bóng của nó trên trục hoành thu về điểm $O$: $\\cos 90^\\circ = 0$. Khi đó $\\tan 90^\\circ = \\dfrac{\\sin 90^\\circ}{\\cos 90^\\circ}$ là phép chia cho $0$, nên không xác định."}, {"type": "question", "label": "Câu hỏi khám phá", "q": "Nhìn tam giác vuông $OMH$ trong đường tròn đơn vị và nhớ lại định lí Pythagore: em tìm được hệ thức nào giữa $\\sin\\alpha$ và $\\cos\\alpha$? Hệ thức ấy có còn đúng khi $\\alpha = 400^\\circ$ không?", "a": "Điểm $M = (\\cos\\alpha, \\sin\\alpha)$ luôn nằm trên đường tròn bán kính $1$, tức là $x^2 + y^2 = 1$. Do đó\n$$\\sin^2\\alpha + \\cos^2\\alpha = 1$$\nđúng với **mọi** góc $\\alpha$, kể cả $400^\\circ$ — vì dù quay bao nhiêu vòng, $M$ vẫn ở trên đường tròn."}, {"type": "note", "style": "sum", "title": "Tổng kết", "md": "- Định nghĩa cũ: tỉ số các cạnh trong tam giác vuông — chỉ dùng được cho góc nhọn.\n- Bản chất: sin, cos là **bóng của chuyển động quay** trên đường tròn đơn vị, chiếu lên trục tung và xuống trục hoành.\n- Nhờ vậy góc nào cũng có sin, cos; chúng lặp lại sau mỗi vòng $360^\\circ$.\n- $\\tan = \\sin/\\cos$, $\\cot = \\cos/\\sin$ — nền tảng vẫn là sin và cos."}, {"type": "text", "md": "Bài giảng hôm nay kết thúc tại đây. Hẹn gặp lại các em ở trang tiếp theo của cuốn sách."}]}]}</script>
 <script>
 "use strict";
 /* =====================================================================
@@ -814,11 +849,18 @@ $("#bFont").onclick = () => { prefs.fs = (prefs.fs + 1) % 4; store.set(LS.prefs,
 function soundIcon() { $("#bSound").textContent = prefs.sound ? "🔊" : "🔇"; }
 soundIcon();
 $("#bSound").onclick = () => { prefs.sound = !prefs.sound; store.set(LS.prefs, prefs); soundIcon(); if (prefs.sound) rustle(); toast(prefs.sound ? "Bật tiếng lật trang" : "Tắt tiếng lật trang", 1200); };
-$("#bTheme").onclick = () => { prefs.theme = { paper: "night", night: "auto", auto: "paper" }[prefs.theme] || "paper"; store.set(LS.prefs, prefs); applyTheme(); toast("Nền: " + { paper: "giấy", night: "ban đêm", auto: "theo hệ thống" }[prefs.theme], 1200); };
+$("#bTheme").onclick = () => { prefs.theme = { paper: "night", night: "auto", auto: "paper" }[prefs.theme] || "paper"; store.set(LS.prefs, prefs); applyTheme(); toast("Chế độ: " + { paper: "ban ngày", night: "ban đêm", auto: "theo hệ thống" }[prefs.theme], 1200); };
 function applyTheme() {
   const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper") : prefs.theme;
-  document.documentElement.dataset.theme = t; UC.sync();
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.paper = paperStyle();
+  UC.sync();
 }
+const PAPERS = { cream: "Kem (hiện tại)", aged: "Giấy cũ ngả vàng", school: "Giấy học trò" };
+/* Ưu tiên: lựa chọn của độc giả → nền mặc định tác giả đặt cho sách → kem */
+function paperStyle() { return PAPERS[prefs.paper] ? prefs.paper : (BOOK && PAPERS[BOOK.paper] ? BOOK.paper : "cream"); }
+function setPaper(k) { prefs.paper = k; store.set(LS.prefs, prefs); applyTheme(); }
+$("#bPaper").onclick = () => { const ks = Object.keys(PAPERS); const k = ks[(ks.indexOf(paperStyle()) + 1) % ks.length]; setPaper(k); if (prefs.sound) rustle(); toast("Giấy: " + PAPERS[k], 1200); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
 
 /* Ngăn kéo mục lục */
@@ -831,14 +873,16 @@ function openDrawer() {
     <button class="dl" data-pg="1">Mục lục<span class="pg">1</span></button>
     ${b.chapters.map((c, ci) => `<button class="dl" data-pg="${chapterStart[c.id]}"><span class="pg">${chapterStart[c.id]}</span>${esc(chapterKicker(b, ci))}: ${esc(c.title)}${isNew(c.date) ? '<span class="badge">Mới</span>' : ""}<small>${esc(fmtDate(c.date))}</small></button>`).join("")}
     <div class="opts">${["Nhỏ", "Vừa", "Lớn", "Rất lớn"].map((s, i) => `<button data-fs="${i}" class="${prefs.fs === i ? "on" : ""}">${s}</button>`).join("")}</div>
+    <div class="swatches">${Object.entries(PAPERS).map(([k, s]) => `<button class="sw ${paperStyle() === k ? "on" : ""}" data-pp="${k}"><i></i><span>${s}</span></button>`).join("")}</div>
     <div class="opts"><button data-snd="1" class="${prefs.sound ? "on" : ""}">🔊 Tiếng lật trang</button><button data-snd="0" class="${prefs.sound ? "" : "on"}">🔇 Im lặng</button></div>
-    <div class="opts">${[["paper", "Nền giấy"], ["night", "Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
+    <div class="opts">${[["paper", "☀ Ban ngày"], ["night", "☾ Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
     <a class="tolink" href="#tac-gia">✒ Bàn viết của tác giả</a>`;
   $("#drawer").hidden = false;
 }
 $("#panel").addEventListener("click", e => {
   const d = e.target.closest("[data-pg]"); if (d) { $("#drawer").hidden = true; goPage(+d.dataset.pg); return; }
   const f = e.target.closest("[data-fs]"); if (f) { prefs.fs = +f.dataset.fs; store.set(LS.prefs, prefs); layout(true); openDrawer(); return; }
+  const pp = e.target.closest("[data-pp]"); if (pp) { setPaper(pp.dataset.pp); openDrawer(); return; }
   const sn = e.target.closest("[data-snd]"); if (sn) { prefs.sound = sn.dataset.snd === "1"; store.set(LS.prefs, prefs); soundIcon(); if (prefs.sound) rustle(); openDrawer(); return; }
   const th = e.target.closest("[data-th]"); if (th) { prefs.theme = th.dataset.th; store.set(LS.prefs, prefs); applyTheme(); openDrawer(); return; }
   if (e.target.closest(".tolink")) $("#drawer").hidden = true;
@@ -893,6 +937,8 @@ function renderDesk() {
         <label class="fl">Phụ đề</label><input class="in" data-k="book.subtitle" value="${esc(DRAFT.subtitle || "")}">
         <label class="fl">Tác giả</label><input class="in" data-k="book.author" value="${esc(DRAFT.author || "")}">
         <label class="fl">Lời đề trên bìa</label><input class="in" data-k="book.tagline" value="${esc(DRAFT.tagline || "")}">
+        <label class="fl">Nền giấy mặc định cho độc giả</label><select class="sel" data-k="book.paper">${Object.entries(PAPERS).map(([k, s]) => `<option value="${k}" ${(DRAFT.paper || "cream") === k ? "selected" : ""}>${s}</option>`).join("")}</select>
+        <div class="hint">Độc giả vẫn tự đổi được bằng nút ▤.</div>
       </div>
       <div class="card"><h3>Các bài (${DRAFT.chapters.length})</h3>
         <ul class="chl">${DRAFT.chapters.map((c, i) => `<li class="${i === sel ? "on" : ""}" data-act="sel" data-i="${i}">
@@ -1058,6 +1104,7 @@ function showReader(target) {
   mode = "reader"; $("#desk").hidden = true; $("#reader").hidden = false;
   $("#pvBanner").hidden = !preview;
   BOOK = preview ? store.get(LS.draft) : PUBLISHED;
+  applyTheme();
   layout(false, target ?? 0);
 }
 function route() {

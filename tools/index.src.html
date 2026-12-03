@@ -19,8 +19,41 @@
   --sin:#c0392b; --cos:#1f6fb2;
   --def:#1f6fb2; --idea:#8c3a14; --sum:#2e7d4f;
   --ui:"Be Vietnam Pro",system-ui,sans-serif; --serif:"EB Garamond",Georgia,"Times New Roman",serif;
-  --pw:420px; --ph:600px; --fs:17px;
+  --pw:420px; --ph:600px; --fs:17px; --tex:none;
 }
+/* ---------- Kiểu giấy ---------- */
+/* Giấy cũ ngả vàng: thớ giấy, vết ố, mép sẫm */
+[data-paper=aged]{
+  --paper:#ead8a8; --paper2:#e0ca93; --ink:#3a2c17; --muted:#7a6542; --line:#c4a76c; --accent:#7a3410;
+  --tex:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(122,78,18,.30) 100%),
+        radial-gradient(circle at 16% 84%,rgba(140,92,28,.20) 0,rgba(140,92,28,.10) 5%,rgba(0,0,0,0) 9%),
+        radial-gradient(circle at 82% 12%,rgba(140,92,28,.16) 0,rgba(0,0,0,0) 6%),
+        radial-gradient(circle at 70% 76%,rgba(150,100,35,.10) 0,rgba(0,0,0,0) 4%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme=night][data-paper=aged]{--paper:#2a2216;--paper2:#231c12;--ink:#e3d2ab;--muted:#a48e66;--line:#4a3d27;--accent:#e0a064;
+  --tex:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .5 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* Giấy học trò: giấy trắng, dòng kẻ xanh, ô ly mờ, lề đỏ */
+[data-paper=school]{
+  --paper:#fdfdfa; --paper2:#eef3fb; --ink:#1c2740; --muted:#5f6b85; --line:#b8c8e4; --accent:#b0322a;
+  --rule:calc(var(--fs)*1.5);
+  --tex:linear-gradient(to right,rgba(0,0,0,0) calc(var(--pw)*.07),rgba(214,58,58,.55) calc(var(--pw)*.07),rgba(214,58,58,.55) calc(var(--pw)*.07 + 1.5px),rgba(0,0,0,0) calc(var(--pw)*.07 + 1.5px)),
+        repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule) - 1px),rgba(80,125,200,.38) calc(var(--rule) - 1px),rgba(80,125,200,.38) var(--rule)),
+        repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4)),
+        repeating-linear-gradient(to right,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4 - 1px),rgba(120,150,210,.10) calc(var(--rule)/4));
+}
+[data-theme=night][data-paper=school]{--paper:#171c26;--paper2:#1e2533;--ink:#dfe6f3;--muted:#8d9ab3;--line:#33405a;--accent:#ef7a6e;
+  --tex:linear-gradient(to right,rgba(0,0,0,0) calc(var(--pw)*.07),rgba(239,110,100,.35) calc(var(--pw)*.07),rgba(239,110,100,.35) calc(var(--pw)*.07 + 1.5px),rgba(0,0,0,0) calc(var(--pw)*.07 + 1.5px)),
+        repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--rule) - 1px),rgba(110,150,220,.22) calc(var(--rule) - 1px),rgba(110,150,220,.22) var(--rule));}
+[data-paper=school] .page-body{line-height:1.5}
+.swatches{display:flex;gap:8px;margin:14px 0 4px}
+.sw{flex:1;border:2px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:none;color:var(--ink);font-size:12px;text-align:center}
+.sw.on{border-color:var(--accent)}
+.sw i{display:block;height:46px}
+.sw span{display:block;padding:4px 2px;background:var(--paper)}
+.sw[data-pp=cream] i{background:#f8f2e4}
+.sw[data-pp=aged] i{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 40%,rgba(122,78,18,.4) 100%),radial-gradient(circle at 25% 75%,rgba(140,92,28,.3) 0,rgba(0,0,0,0) 14%),#ead8a8}
+.sw[data-pp=school] i{background:linear-gradient(to right,rgba(0,0,0,0) 12px,rgba(214,58,58,.6) 12px,rgba(214,58,58,.6) 13.5px,rgba(0,0,0,0) 13.5px),repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 10px,rgba(80,125,200,.45) 10px 11px),#fdfdfa}
 [data-theme=night]{
   --desk:#0f0e0c; --desk2:#080706;
   --paper:#1f1d19; --paper2:#191714; --ink:#e6dcc8; --muted:#9a8f7c; --line:#3a352c;
@@ -52,9 +85,9 @@ button{font:inherit;cursor:pointer}
 .book{position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2600px}
 .book.single{width:var(--pw)}
 .page{position:absolute;top:0;width:var(--pw);height:var(--ph);background:var(--paper);overflow:hidden;color:var(--ink)}
-.page.left{left:0;border-radius:6px 0 0 6px;box-shadow:-8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to left,rgba(0,0,0,.13),rgba(0,0,0,0) 7%),var(--paper)}
-.page.right{left:var(--pw);border-radius:0 6px 6px 0;box-shadow:8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to right,rgba(0,0,0,.15),rgba(0,0,0,0) 7%),var(--paper)}
-.book.single .page{left:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4);background:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,0) 4%),var(--paper)}
+.page.left{left:0;border-radius:6px 0 0 6px;box-shadow:-8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to left,rgba(0,0,0,.13),rgba(0,0,0,0) 7%),var(--tex),var(--paper)}
+.page.right{left:var(--pw);border-radius:0 6px 6px 0;box-shadow:8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to right,rgba(0,0,0,.15),rgba(0,0,0,0) 7%),var(--tex),var(--paper)}
+.book.single .page{left:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4);background:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,0) 4%),var(--tex),var(--paper)}
 .page.void{visibility:hidden}
 .leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:20;will-change:transform}
 .leaf.go{transition:transform .75s cubic-bezier(.45,.05,.25,1)}
@@ -205,6 +238,7 @@ figcaption{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted
 [data-theme=night] .btn.pri{background:#b4572a;border-color:#b4572a;color:#fff}
 .dmain{display:grid;grid-template-columns:320px 1fr;gap:18px;padding:18px;max-width:1300px;margin:0 auto}
 @media (max-width:860px){.dmain{grid-template-columns:1fr}}
+@media (max-width:520px){#bPrev,#bNext{display:none}.bar{gap:4px;padding:0 6px}.ib{min-width:34px;padding:0 6px}}
 .card{background:#fff;border:1px solid #e2d9c8;border-radius:12px;padding:14px;margin-bottom:14px}
 [data-theme=night] .card{background:#1d1a17;border-color:#3a342c}
 .card h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8c3a14}
@@ -246,7 +280,8 @@ details.gh summary{cursor:pointer;font-weight:600}
     <div class="ttl"><span id="tTitle">Toán Học Sống</span><small id="tPage"></small></div>
     <button class="ib" id="bNext" title="Trang sau">›</button>
     <button class="ib" id="bFont" title="Cỡ chữ">Aa</button>
-    <button class="ib" id="bTheme" title="Nền giấy / ban đêm">◐</button>
+    <button class="ib" id="bTheme" title="Ban ngày / ban đêm">◐</button>
+    <button class="ib" id="bPaper" title="Kiểu giấy">▤</button>
     <button class="ib" id="bSound" title="Tiếng lật trang">🔊</button>
   </div>
   <div class="progress"><i id="prog"></i></div>
@@ -814,11 +849,18 @@ $("#bFont").onclick = () => { prefs.fs = (prefs.fs + 1) % 4; store.set(LS.prefs,
 function soundIcon() { $("#bSound").textContent = prefs.sound ? "🔊" : "🔇"; }
 soundIcon();
 $("#bSound").onclick = () => { prefs.sound = !prefs.sound; store.set(LS.prefs, prefs); soundIcon(); if (prefs.sound) rustle(); toast(prefs.sound ? "Bật tiếng lật trang" : "Tắt tiếng lật trang", 1200); };
-$("#bTheme").onclick = () => { prefs.theme = { paper: "night", night: "auto", auto: "paper" }[prefs.theme] || "paper"; store.set(LS.prefs, prefs); applyTheme(); toast("Nền: " + { paper: "giấy", night: "ban đêm", auto: "theo hệ thống" }[prefs.theme], 1200); };
+$("#bTheme").onclick = () => { prefs.theme = { paper: "night", night: "auto", auto: "paper" }[prefs.theme] || "paper"; store.set(LS.prefs, prefs); applyTheme(); toast("Chế độ: " + { paper: "ban ngày", night: "ban đêm", auto: "theo hệ thống" }[prefs.theme], 1200); };
 function applyTheme() {
   const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper") : prefs.theme;
-  document.documentElement.dataset.theme = t; UC.sync();
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.paper = paperStyle();
+  UC.sync();
 }
+const PAPERS = { cream: "Kem (hiện tại)", aged: "Giấy cũ ngả vàng", school: "Giấy học trò" };
+/* Ưu tiên: lựa chọn của độc giả → nền mặc định tác giả đặt cho sách → kem */
+function paperStyle() { return PAPERS[prefs.paper] ? prefs.paper : (BOOK && PAPERS[BOOK.paper] ? BOOK.paper : "cream"); }
+function setPaper(k) { prefs.paper = k; store.set(LS.prefs, prefs); applyTheme(); }
+$("#bPaper").onclick = () => { const ks = Object.keys(PAPERS); const k = ks[(ks.indexOf(paperStyle()) + 1) % ks.length]; setPaper(k); if (prefs.sound) rustle(); toast("Giấy: " + PAPERS[k], 1200); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
 
 /* Ngăn kéo mục lục */
@@ -831,14 +873,16 @@ function openDrawer() {
     <button class="dl" data-pg="1">Mục lục<span class="pg">1</span></button>
     ${b.chapters.map((c, ci) => `<button class="dl" data-pg="${chapterStart[c.id]}"><span class="pg">${chapterStart[c.id]}</span>${esc(chapterKicker(b, ci))}: ${esc(c.title)}${isNew(c.date) ? '<span class="badge">Mới</span>' : ""}<small>${esc(fmtDate(c.date))}</small></button>`).join("")}
     <div class="opts">${["Nhỏ", "Vừa", "Lớn", "Rất lớn"].map((s, i) => `<button data-fs="${i}" class="${prefs.fs === i ? "on" : ""}">${s}</button>`).join("")}</div>
+    <div class="swatches">${Object.entries(PAPERS).map(([k, s]) => `<button class="sw ${paperStyle() === k ? "on" : ""}" data-pp="${k}"><i></i><span>${s}</span></button>`).join("")}</div>
     <div class="opts"><button data-snd="1" class="${prefs.sound ? "on" : ""}">🔊 Tiếng lật trang</button><button data-snd="0" class="${prefs.sound ? "" : "on"}">🔇 Im lặng</button></div>
-    <div class="opts">${[["paper", "Nền giấy"], ["night", "Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
+    <div class="opts">${[["paper", "☀ Ban ngày"], ["night", "☾ Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
     <a class="tolink" href="#tac-gia">✒ Bàn viết của tác giả</a>`;
   $("#drawer").hidden = false;
 }
 $("#panel").addEventListener("click", e => {
   const d = e.target.closest("[data-pg]"); if (d) { $("#drawer").hidden = true; goPage(+d.dataset.pg); return; }
   const f = e.target.closest("[data-fs]"); if (f) { prefs.fs = +f.dataset.fs; store.set(LS.prefs, prefs); layout(true); openDrawer(); return; }
+  const pp = e.target.closest("[data-pp]"); if (pp) { setPaper(pp.dataset.pp); openDrawer(); return; }
   const sn = e.target.closest("[data-snd]"); if (sn) { prefs.sound = sn.dataset.snd === "1"; store.set(LS.prefs, prefs); soundIcon(); if (prefs.sound) rustle(); openDrawer(); return; }
   const th = e.target.closest("[data-th]"); if (th) { prefs.theme = th.dataset.th; store.set(LS.prefs, prefs); applyTheme(); openDrawer(); return; }
   if (e.target.closest(".tolink")) $("#drawer").hidden = true;
@@ -893,6 +937,8 @@ function renderDesk() {
         <label class="fl">Phụ đề</label><input class="in" data-k="book.subtitle" value="${esc(DRAFT.subtitle || "")}">
         <label class="fl">Tác giả</label><input class="in" data-k="book.author" value="${esc(DRAFT.author || "")}">
         <label class="fl">Lời đề trên bìa</label><input class="in" data-k="book.tagline" value="${esc(DRAFT.tagline || "")}">
+        <label class="fl">Nền giấy mặc định cho độc giả</label><select class="sel" data-k="book.paper">${Object.entries(PAPERS).map(([k, s]) => `<option value="${k}" ${(DRAFT.paper || "cream") === k ? "selected" : ""}>${s}</option>`).join("")}</select>
+        <div class="hint">Độc giả vẫn tự đổi được bằng nút ▤.</div>
       </div>
       <div class="card"><h3>Các bài (${DRAFT.chapters.length})</h3>
         <ul class="chl">${DRAFT.chapters.map((c, i) => `<li class="${i === sel ? "on" : ""}" data-act="sel" data-i="${i}">
@@ -1058,6 +1104,7 @@ function showReader(target) {
   mode = "reader"; $("#desk").hidden = true; $("#reader").hidden = false;
   $("#pvBanner").hidden = !preview;
   BOOK = preview ? store.get(LS.draft) : PUBLISHED;
+  applyTheme();
   layout(false, target ?? 0);
 }
 function route() {
