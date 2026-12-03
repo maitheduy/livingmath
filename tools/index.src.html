@@ -103,11 +103,25 @@ button{font:inherit;cursor:pointer}
 .qa-q{margin:.2em 0 .35em}
 .qa-btn{font-family:var(--ui);font-size:calc(var(--fs)*.72);border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:14px;padding:2px 12px}
 .qa-btn:hover{background:var(--accent);color:var(--paper)}
-.media{display:flex;align-items:center;gap:.7em;border:1px solid var(--line);background:var(--paper2);border-radius:10px;padding:.5em .7em;margin:.4em 0 .8em;cursor:pointer;text-align:left;font-family:var(--ui);font-size:calc(var(--fs)*.78)}
-.media:hover{border-color:var(--accent)}
-.media .ic{flex:none;width:2.3em;height:2.3em;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:1em}
-.media b{display:block;font-weight:600}
-.media small{color:var(--muted)}
+/* Trình phát âm thanh nằm trong trang sách */
+.media{display:flex;align-items:center;gap:.7em;border:1px solid var(--line);background:var(--paper2);border-radius:12px;padding:0 .8em;margin:.4em 0 .8em;height:calc(var(--fs)*4.1);text-align:left;font-family:var(--ui);font-size:calc(var(--fs)*.76);overflow:hidden;position:relative}
+.media.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ap-btn{flex:none;width:2.6em;height:2.6em;border-radius:50%;border:none;background:var(--accent);color:var(--paper);font-size:1em;display:grid;place-items:center;padding:0}
+.ap-btn:hover{filter:brightness(1.1)}
+.ap-main{flex:1;min-width:0}
+.ap-main b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-row{display:flex;align-items:center;gap:.6em;margin-top:.3em}
+.ap-seek{flex:1;min-width:40px;accent-color:var(--accent);height:1.1em;margin:0}
+.ap-time{flex:none;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.92em}
+.ap-wave{display:flex;gap:2px;align-items:flex-end;height:1em;flex:none}
+.ap-wave i{width:3px;background:var(--accent);border-radius:2px;height:30%;opacity:.35}
+.media.on.play .ap-wave i{opacity:1;animation:wave .9s ease-in-out infinite}
+.ap-wave i:nth-child(2){animation-delay:-.3s!important}.ap-wave i:nth-child(3){animation-delay:-.6s!important}.ap-wave i:nth-child(4){animation-delay:-.15s!important}
+@keyframes wave{0%,100%{height:25%}50%{height:100%}}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper2)}
+.ap-pill{float:right;font-family:var(--ui);font-style:normal;font-size:.9em;border:1px solid var(--accent);color:var(--accent);background:var(--paper);border-radius:12px;padding:0 .6em;margin-left:.5em;line-height:1.5}
+.page.left .ap-pill{float:left;margin:0 .5em 0 0}
+.ap-pill:hover{background:var(--accent);color:var(--paper)}
 .yt{position:relative;margin:.4em 0 .8em;cursor:pointer;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
 .yt .play{position:absolute;inset:0;display:grid;place-items:center}
@@ -162,13 +176,6 @@ figcaption{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted
 .panel .opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .panel .tolink{display:block;margin-top:18px;color:var(--accent);font-size:14px;text-decoration:none}
 
-/* Trình phát âm thanh */
-#player{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;width:min(560px,94vw);background:#1b1612;color:#efe6d2;border:1px solid rgba(201,164,92,.4);border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#player .pl-t{flex:1;min-width:0;font-size:13px}
-#player .pl-t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#player input{width:100%;accent-color:var(--gold)}
-#player span{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
-#player button{background:none;border:none;color:#efe6d2;font-size:18px;width:32px}
 
 /* Hộp thoại */
 #modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -240,6 +247,7 @@ details.gh summary{cursor:pointer;font-weight:600}
     <button class="ib" id="bNext" title="Trang sau">›</button>
     <button class="ib" id="bFont" title="Cỡ chữ">Aa</button>
     <button class="ib" id="bTheme" title="Nền giấy / ban đêm">◐</button>
+    <button class="ib" id="bSound" title="Tiếng lật trang">🔊</button>
   </div>
   <div class="progress"><i id="prog"></i></div>
   <div class="stagewrap" id="stagewrap">
@@ -260,12 +268,6 @@ details.gh summary{cursor:pointer;font-weight:600}
 <!-- ================= BÀN VIẾT TÁC GIẢ ================= -->
 <div id="desk" hidden></div>
 
-<div id="player" hidden>
-  <button id="plBtn">⏸</button>
-  <div class="pl-t"><div id="plTitle"></div><input type="range" id="plSeek" min="0" max="1000" value="0"></div>
-  <span id="plTime">0:00</span>
-  <button id="plClose" title="Tắt">✕</button>
-</div>
 <audio id="audio" preload="none"></audio>
 <div id="modal" hidden><div class="mbox"></div></div>
 <div id="toast" hidden></div>
@@ -297,7 +299,7 @@ const today = () => { const d = new Date(); return d.getFullYear() + "-" + Strin
 function fmtDate(s) { if (!s) return ""; const [y, m, d] = String(s).slice(0, 10).split("-"); return d && m ? `${+d} tháng ${+m}, ${y}` : s; }
 function isNew(s) { if (!s) return false; const t = Date.parse(s); return !isNaN(t) && (Date.now() - t) / 864e5 <= 14; }
 
-let prefs = Object.assign({ fs: 1, theme: "paper" }, store.get(LS.prefs) || {});
+let prefs = Object.assign({ fs: 1, theme: "paper", sound: true }, store.get(LS.prefs) || {});
 let PUBLISHED = null, BOOK = null, DRAFT = null, mode = "";
 
 /* ---------------- Liên kết âm thanh & video ---------------- */
@@ -373,7 +375,9 @@ function chapterElements(book, ci) {
         html: `<div class="qa-k">${esc(b.label || "Câu hỏi")}</div><div class="qa-q">${mdHTML(b.q)}</div>` +
               (String(b.a || "").trim() ? `<button class="qa-btn" data-qa="${ci}:${bi}">Xem gợi ý</button>` : "") }); break;
       case "audio": if (b.url) els.push({ tag: "div", cls: "media", anchor: a, attrs: { "data-audio": b.url, "data-title": b.caption || "Âm thanh" },
-        html: `<span class="ic">▶</span><span><b>♪ ${esc(b.caption || "Nghe âm thanh")}</b><small>${esc(hostOf(b.url))} · bấm để nghe</small></span>` }); break;
+        html: `<button class="ap-btn" title="Phát / dừng">▶</button><div class="ap-main"><b>♪ ${esc(b.caption || "Nghe âm thanh")}</b>` +
+              `<div class="ap-row"><input class="ap-seek" type="range" min="0" max="1000" value="0" aria-label="Tua"><span class="ap-time">${esc(hostOf(b.url))}</span></div></div>` +
+              `<span class="ap-wave"><i></i><i></i><i></i><i></i></span>` }); break;
       case "youtube": { const id = ytId(b.url || ""); if (id) els.push({ tag: "div", cls: "yt", anchor: a, attrs: { "data-yt": id },
         html: `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><div class="play"><span>▶</span></div>${b.caption ? `<div class="cap">${esc(b.caption)}</div>` : ""}` }); break; }
       case "image": if (b.url) els.push({ tag: "figure", cls: "img", anchor: a,
@@ -513,7 +517,7 @@ const firstPageOfView = v => spread ? Math.max(0, 2 * v - 1) : v;
 function fill(el, i, side) {
   const r = pageMarkup(i);
   el.className = "page " + side + (r.cls ? " " + r.cls : "");
-  el.innerHTML = r.html;
+  el.innerHTML = r.html; el.dataset.pi = i;
 }
 function setStatic(l, r) {
   const A = $("#pA"), B = $("#pB");
@@ -532,14 +536,14 @@ function afterRender() {
   $("#tPage").textContent = shown[0] === 0 ? "Bìa sách" : "Trang " + shown.join("–") + " / " + (n - 1);
   $("#prog").style.width = (n > 1 ? (Math.max(...shown) / (n - 1)) * 100 : 0) + "%";
   if (mode === "reader") history.replaceState(null, "", fp > 0 ? "#trang-" + fp : location.pathname + location.search);
-  UC.sync();
+  UC.sync(); AP.sync();
 }
 function flip(dir) {
   if (busy || !pages.length) return;
   const nv = view + dir;
   if (nv < 0 || nv >= viewCount()) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { view = nv; renderView(); return; }
-  busy = true;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { rustle(); view = nv; renderView(); return; }
+  busy = true; rustle();
   const book = $("#book"), leaf = document.createElement("div");
   leaf.className = "leaf";
   leaf.innerHTML = '<div class="face front"><div class="page"></div></div><div class="face back"><div class="page"></div></div>';
@@ -556,7 +560,7 @@ function flip(dir) {
     else { setStatic(null, view); fill(F, view - 1, "right"); fill(Bk, -1, "right"); Bk.className = "page right"; from = -180; to = 0; }
   }
   book.appendChild(leaf);
-  UC.sync();
+  UC.sync(); AP.sync();
   leaf.style.transform = `rotateY(${from}deg)`;
   leaf.getBoundingClientRect();
   leaf.classList.add("go");
@@ -678,28 +682,88 @@ document.addEventListener("input", e => { if (e.target.classList.contains("uc-ra
 
 /* ---------------- Âm thanh, video, hộp thoại ---------------- */
 const audio = $("#audio");
-let audioMeta = null;
 const mmss = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
-function playAudio(url, title) {
-  audioMeta = { url, title };
-  $("#player").hidden = false; $("#plTitle").textContent = "♪ " + (title || "Âm thanh"); $("#plBtn").textContent = "⏳";
-  audio.src = audioSrc(url);
-  audio.play().catch(() => {});
+/* Trình phát nằm trong trang: một <audio> chung, mọi thẻ ♪ cùng liên kết hiển thị trạng thái */
+const AP = {
+  url: null, title: "", page: null, failed: false,
+  cards() { return $$("#book [data-audio]"); },
+  toggle(card) {
+    const url = card.dataset.audio;
+    if (this.url === url && !this.failed) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+    this.url = url; this.title = card.dataset.title; this.failed = false;
+    const pg = card.closest(".page"); this.page = pg && pg.dataset.pi != null ? +pg.dataset.pi : null;
+    audio.src = audioSrc(url); audio.play().catch(() => {});
+    this.sync();
+  },
+  seek(input) {
+    const card = input.closest("[data-audio]");
+    if (card.dataset.audio !== this.url) { this.toggle(card); return; }
+    if (audio.duration) audio.currentTime = input.value / 1000 * audio.duration;
+  },
+  sync() {
+    const playing = this.url && !audio.paused;
+    this.cards().forEach(c => {
+      const on = c.dataset.audio === this.url;
+      c.classList.toggle("on", !!on); c.classList.toggle("play", !!(on && playing));
+      if (on && this.failed) return;
+      const b = $(".ap-btn", c), sk = $(".ap-seek", c), tm = $(".ap-time", c);
+      if (!b) return;
+      b.textContent = on && playing ? "❚❚" : "▶";
+      if (on) { if (audio.duration && document.activeElement !== sk) sk.value = audio.currentTime / audio.duration * 1000; tm.textContent = mmss(audio.currentTime) + " / " + mmss(audio.duration); }
+      else { sk.value = 0; }
+    });
+    // Khi lật sang trang khác mà âm thanh vẫn phát: hiện nút nhỏ ngay trên đầu trang
+    $$("#book .ap-pill").forEach(x => x.remove());
+    if (playing && !this.cards().some(c => c.dataset.audio === this.url)) {
+      const head = $("#book > .page:not([hidden]):not(.void) .rhead");
+      if (head) head.insertAdjacentHTML("afterbegin", `<button class="ap-pill" title="Bấm để dừng · bấm giữ để quay lại trang đang phát">♪ ❚❚ Dừng</button>${this.page != null ? `<button class="ap-pill" data-ap-back>↩ trang ${this.page}</button>` : ""}`);
+    }
+  },
+  fail() {
+    this.failed = true;
+    const v = vocarooId(this.url);
+    if (v) this.cards().filter(c => c.dataset.audio === this.url).forEach(c => c.insertAdjacentHTML("beforeend", `<iframe src="https://vocaroo.com/embed/${v}?autoplay=1" allow="autoplay"></iframe>`));
+    else { toast("Không phát được tệp âm thanh này. Đang mở liên kết gốc…"); window.open(this.url, "_blank"); }
+  }
+};
+["play", "playing", "pause", "ended", "timeupdate", "loadedmetadata"].forEach(ev => audio.addEventListener(ev, () => AP.sync()));
+audio.addEventListener("error", () => { if (AP.url && audio.getAttribute("src")) AP.fail(); });
+document.addEventListener("input", e => { if (e.target.classList.contains("ap-seek")) AP.seek(e.target); });
+
+/* Tiếng giấy sột soạt khi lật trang — tổng hợp bằng Web Audio, không cần tệp âm thanh */
+let actx = null;
+function rustle() {
+  if (!prefs.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const sr = actx.sampleRate, dur = 0.55 + Math.random() * 0.15, n = Math.floor(sr * dur);
+    const buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    const peak = 0.3 + Math.random() * 0.15;              // lúc tờ giấy cong nhất
+    let crackle = 0, lp = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / n;
+      const env = t < peak ? Math.pow(t / peak, 1.6) : Math.pow(1 - (t - peak) / (1 - peak), 2.2);
+      if (Math.random() < 0.0016) crackle = 0.6 + Math.random() * 0.8;   // tiếng lách tách của thớ giấy
+      crackle *= 0.985;
+      const w = Math.random() * 2 - 1;
+      lp += (w - lp) * 0.35;                               // làm mềm tiếng xì
+      const flutter = 0.65 + 0.35 * Math.sin(2 * Math.PI * (7 + 5 * t) * t * dur);
+      d[i] = (lp * 0.8 + w * 0.25 + (Math.random() * 2 - 1) * crackle * 0.6) * env * flutter;
+    }
+    // tiếng "phạch" nhẹ khi trang đáp xuống
+    const thudAt = Math.floor(n * 0.86);
+    for (let i = thudAt; i < n; i++) { const k = (i - thudAt) / sr; d[i] += (Math.random() * 2 - 1) * Math.exp(-k * 60) * 0.5; }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    src.playbackRate.value = 0.9 + Math.random() * 0.2;
+    const hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 450;
+    const bp = actx.createBiquadFilter(); bp.type = "peaking"; bp.frequency.value = 2800 + Math.random() * 1200; bp.gain.value = 5; bp.Q.value = 0.8;
+    const lo = actx.createBiquadFilter(); lo.type = "lowpass"; lo.frequency.value = 9000;
+    const g = actx.createGain(); g.gain.value = 0.22;
+    src.connect(hp).connect(bp).connect(lo).connect(g).connect(actx.destination);
+    src.start();
+  } catch (e) {}
 }
-audio.addEventListener("playing", () => $("#plBtn").textContent = "⏸");
-audio.addEventListener("pause", () => $("#plBtn").textContent = "▶");
-audio.addEventListener("ended", () => $("#plBtn").textContent = "▶");
-audio.addEventListener("timeupdate", () => { $("#plTime").textContent = mmss(audio.currentTime) + " / " + mmss(audio.duration); if (audio.duration) $("#plSeek").value = audio.currentTime / audio.duration * 1000; });
-audio.addEventListener("error", () => {
-  if (!audioMeta) return;
-  const v = vocarooId(audioMeta.url);
-  $("#player").hidden = true;
-  if (v) openModal(`<h3>♪ ${esc(audioMeta.title || "Âm thanh")}</h3><iframe width="100%" height="70" src="https://vocaroo.com/embed/${v}?autoplay=1" frameborder="0" allow="autoplay"></iframe><p style="font-size:14px"><a href="${esc(audioMeta.url)}" target="_blank" rel="noopener">Mở trên Vocaroo ↗</a></p>`);
-  else { toast("Không phát được tệp âm thanh này. Đang mở liên kết gốc…"); window.open(audioMeta.url, "_blank"); }
-});
-$("#plBtn").onclick = () => audio.paused ? audio.play() : audio.pause();
-$("#plSeek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; };
-$("#plClose").onclick = () => { audio.pause(); $("#player").hidden = true; };
 
 function openModal(html, cls = "") {
   const m = $("#modal"), b = $(".mbox", m);
@@ -711,12 +775,15 @@ function toast(msg, ms = 3200) { const t = $("#toast"); t.textContent = msg; t.h
 function openYouTube(id) { openModal(`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`, "video"); }
 
 /* ---------------- Tương tác với trang sách ---------------- */
-const INTERACTIVE = "a,button,input,canvas,select,textarea,.media,.yt,.widget,.cv-new,[data-go]";
+const INTERACTIVE = "a,button,input,canvas,select,textarea,iframe,.media,.yt,.widget,.cv-new,[data-go]";
 $("#stagewrap").addEventListener("click", e => {
   if (busy) return;
   const t = e.target;
   const go = t.closest("[data-go]"); if (go) { e.preventDefault(); goChapter(go.dataset.go); return; }
-  const au = t.closest("[data-audio]"); if (au) { playAudio(au.dataset.audio, au.dataset.title); return; }
+  if (t.closest(".ap-seek")) return;
+  const au = t.closest("[data-audio]"); if (au) { if (!AP.failed || au.dataset.audio !== AP.url) AP.toggle(au); return; }
+  if (t.closest("[data-ap-back]")) { if (AP.page != null) goPage(AP.page); return; }
+  if (t.closest(".ap-pill")) { audio.pause(); return; }
   const yt = t.closest("[data-yt]"); if (yt) { openYouTube(yt.dataset.yt); return; }
   const qa = t.closest("[data-qa]");
   if (qa) { const [ci, bi] = qa.dataset.qa.split(":").map(Number), b = BOOK.chapters[ci].blocks[bi];
@@ -744,6 +811,9 @@ document.addEventListener("keydown", e => {
 $("#bPrev").onclick = () => flip(-1);
 $("#bNext").onclick = () => flip(1);
 $("#bFont").onclick = () => { prefs.fs = (prefs.fs + 1) % 4; store.set(LS.prefs, prefs); layout(true); toast("Cỡ chữ: " + ["nhỏ", "vừa", "lớn", "rất lớn"][prefs.fs], 1200); };
+function soundIcon() { $("#bSound").textContent = prefs.sound ? "🔊" : "🔇"; }
+soundIcon();
+$("#bSound").onclick = () => { prefs.sound = !prefs.sound; store.set(LS.prefs, prefs); soundIcon(); if (prefs.sound) rustle(); toast(prefs.sound ? "Bật tiếng lật trang" : "Tắt tiếng lật trang", 1200); };
 $("#bTheme").onclick = () => { prefs.theme = { paper: "night", night: "auto", auto: "paper" }[prefs.theme] || "paper"; store.set(LS.prefs, prefs); applyTheme(); toast("Nền: " + { paper: "giấy", night: "ban đêm", auto: "theo hệ thống" }[prefs.theme], 1200); };
 function applyTheme() {
   const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper") : prefs.theme;
@@ -761,6 +831,7 @@ function openDrawer() {
     <button class="dl" data-pg="1">Mục lục<span class="pg">1</span></button>
     ${b.chapters.map((c, ci) => `<button class="dl" data-pg="${chapterStart[c.id]}"><span class="pg">${chapterStart[c.id]}</span>${esc(chapterKicker(b, ci))}: ${esc(c.title)}${isNew(c.date) ? '<span class="badge">Mới</span>' : ""}<small>${esc(fmtDate(c.date))}</small></button>`).join("")}
     <div class="opts">${["Nhỏ", "Vừa", "Lớn", "Rất lớn"].map((s, i) => `<button data-fs="${i}" class="${prefs.fs === i ? "on" : ""}">${s}</button>`).join("")}</div>
+    <div class="opts"><button data-snd="1" class="${prefs.sound ? "on" : ""}">🔊 Tiếng lật trang</button><button data-snd="0" class="${prefs.sound ? "" : "on"}">🔇 Im lặng</button></div>
     <div class="opts">${[["paper", "Nền giấy"], ["night", "Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
     <a class="tolink" href="#tac-gia">✒ Bàn viết của tác giả</a>`;
   $("#drawer").hidden = false;
@@ -768,6 +839,7 @@ function openDrawer() {
 $("#panel").addEventListener("click", e => {
   const d = e.target.closest("[data-pg]"); if (d) { $("#drawer").hidden = true; goPage(+d.dataset.pg); return; }
   const f = e.target.closest("[data-fs]"); if (f) { prefs.fs = +f.dataset.fs; store.set(LS.prefs, prefs); layout(true); openDrawer(); return; }
+  const sn = e.target.closest("[data-snd]"); if (sn) { prefs.sound = sn.dataset.snd === "1"; store.set(LS.prefs, prefs); soundIcon(); if (prefs.sound) rustle(); openDrawer(); return; }
   const th = e.target.closest("[data-th]"); if (th) { prefs.theme = th.dataset.th; store.set(LS.prefs, prefs); applyTheme(); openDrawer(); return; }
   if (e.target.closest(".tolink")) $("#drawer").hidden = true;
 });
@@ -873,8 +945,8 @@ function blockEditor(b, i) {
         <label class="fl">Gợi ý / lời giải (độc giả bấm «Xem gợi ý» mới hiện)</label><textarea class="ta" ${k("a")} rows="3">${esc(b.a)}</textarea>`; break;
     case "audio": body = `<label class="fl">Liên kết âm thanh</label><input class="in" ${k("url")} value="${esc(b.url)}" placeholder="https://voca.ro/…  hoặc  https://…/bai-giang.mp3">
         <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">
-        <div style="margin-top:6px"><button class="btn sm" data-act="listen" data-i="${i}">▶ Nghe thử</button></div>
-        <div class="hint">Nhận: link Vocaroo (voca.ro/…), link trực tiếp .mp3/.m4a/.ogg, Google Drive (chia sẻ «Bất kỳ ai có đường liên kết»), Dropbox.</div>`; break;
+        <div class="pv">${pvHTML(b)}</div>
+        <div class="hint">Nghe thử ngay bằng trình phát bên trên. Nhận: link Vocaroo (voca.ro/…), link trực tiếp .mp3/.m4a/.ogg, Google Drive (chia sẻ «Bất kỳ ai có đường liên kết»), Dropbox.</div>`; break;
     case "youtube": { const id = ytId(b.url || ""); body = `<label class="fl">Liên kết YouTube</label><input class="in" ${k("url")} value="${esc(b.url)}" placeholder="https://www.youtube.com/watch?v=…  hoặc  https://youtu.be/…">
         <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">
         <div class="pv">${pvHTML(b)}</div>`; break; }
@@ -891,6 +963,7 @@ function blockEditor(b, i) {
 }
 function pvHTML(b) {
   if (b.type === "youtube") { const id = ytId(b.url || ""); return id ? `<img class="thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">` : `<div class="hint">${b.url ? "Chưa nhận ra liên kết YouTube." : "Dán liên kết để xem ảnh xem trước."}</div>`; }
+  if (b.type === "audio") return b.url ? `<audio controls preload="none" style="width:100%;margin-top:8px" src="${esc(audioSrc(b.url))}"></audio>` : "";
   if (b.type === "image") return b.url ? `<img class="thumb" src="${esc(b.url)}" alt="">` : "";
   return "";
 }
@@ -925,7 +998,6 @@ $("#desk").addEventListener("click", async e => {
     case "bDown": swap(ch.blocks, i, i + 1); renderDeskKeepScroll(); break;
     case "bDup": ch.blocks.splice(i + 1, 0, clone(ch.blocks[i])); renderDeskKeepScroll(); break;
     case "bDel": if (confirm("Xóa khối này?")) { ch.blocks.splice(i, 1); renderDeskKeepScroll(); } break;
-    case "listen": if (ch.blocks[i].url) playAudio(ch.blocks[i].url, ch.blocks[i].caption); else toast("Hãy dán liên kết âm thanh trước."); break;
     case "preview": saveDraft(); sessionStorage.setItem(SS_PREVIEW, "1"); location.hash = "bai-" + ch.id; break;
     case "reader": sessionStorage.removeItem(SS_PREVIEW); location.hash = ""; route(); break;
     case "export": { const blob = new Blob([JSON.stringify(stamp(clone(DRAFT)), null, 2)], { type: "application/json" });
