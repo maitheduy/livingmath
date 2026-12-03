@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toán Học Sống — Sách toán sống thời AI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/600.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root{
+  --desk:#3b2f26; --desk2:#2a211b;
+  --paper:#f8f2e4; --paper2:#efe6d2; --ink:#2a241c; --muted:#7d705d; --line:#d9ccb2;
+  --accent:#8c3a14; --gold:#c9a45c; --cover:#23392f; --cover2:#17261f;
+  --sin:#c0392b; --cos:#1f6fb2;
+  --def:#1f6fb2; --idea:#8c3a14; --sum:#2e7d4f;
+  --ui:"Be Vietnam Pro",system-ui,sans-serif; --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --pw:420px; --ph:600px; --fs:17px;
+}
+[data-theme=night]{
+  --desk:#0f0e0c; --desk2:#080706;
+  --paper:#1f1d19; --paper2:#191714; --ink:#e6dcc8; --muted:#9a8f7c; --line:#3a352c;
+  --accent:#e09a6a; --sin:#ef6b5b; --cos:#5aa7e6; --def:#5aa7e6; --idea:#e09a6a; --sum:#5cc08a;
+  --cover:#16241d; --cover2:#0d1612;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,var(--desk),var(--desk2));color:var(--ink);font-family:var(--ui);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+/* ---------- Thanh công cụ độc giả ---------- */
+#reader{position:fixed;inset:0;display:flex;flex-direction:column}
+.bar{height:52px;display:flex;align-items:center;gap:6px;padding:0 10px;color:#efe6d2;flex:none}
+.bar .ttl{flex:1;min-width:0;text-align:center;font-family:var(--serif);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ttl small{display:block;font-family:var(--ui);font-size:11px;opacity:.65;letter-spacing:.04em}
+.ib{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#efe6d2;border-radius:10px;min-width:38px;height:36px;padding:0 10px;font-size:15px}
+.ib:hover{background:rgba(255,255,255,.15)}
+.ib:disabled{opacity:.3;cursor:default}
+.progress{height:2px;background:rgba(255,255,255,.08);flex:none}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.stagewrap{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+.preview-banner{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:30;background:#f3c969;color:#2a211b;border-radius:20px;padding:5px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.preview-banner a{color:inherit;font-weight:600;margin-left:8px}
+.loading{position:absolute;color:#efe6d2;opacity:.7;font-size:14px}
+
+/* ---------- Cuốn sách & lật trang ---------- */
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2600px}
+.book.single{width:var(--pw)}
+.page{position:absolute;top:0;width:var(--pw);height:var(--ph);background:var(--paper);overflow:hidden;color:var(--ink)}
+.page.left{left:0;border-radius:6px 0 0 6px;box-shadow:-8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to left,rgba(0,0,0,.13),rgba(0,0,0,0) 7%),var(--paper)}
+.page.right{left:var(--pw);border-radius:0 6px 6px 0;box-shadow:8px 10px 30px rgba(0,0,0,.35);background:linear-gradient(to right,rgba(0,0,0,.15),rgba(0,0,0,0) 7%),var(--paper)}
+.book.single .page{left:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.4);background:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,0) 4%),var(--paper)}
+.page.void{visibility:hidden}
+.leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:20;will-change:transform}
+.leaf.go{transition:transform .75s cubic-bezier(.45,.05,.25,1)}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .face .page{position:absolute;left:0!important;top:0}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.25),rgba(0,0,0,0) 40%,rgba(255,255,255,.08) 70%,rgba(0,0,0,.12));opacity:0}
+.leaf.go .face::after{animation:shade .75s ease-in-out}
+@keyframes shade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+.page-inner{position:absolute;top:calc(var(--ph)*.055);bottom:calc(var(--ph)*.04);left:calc(var(--pw)*.095);right:calc(var(--pw)*.095);display:flex;flex-direction:column}
+.rhead{font-family:var(--serif);font-style:italic;font-size:calc(var(--fs)*.78);color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.page.right .rhead{text-align:right}
+.folio{flex:none;text-align:center;font-family:var(--serif);font-size:calc(var(--fs)*.82);color:var(--muted);padding-top:6px}
+.page-body{flex:1;min-height:0;overflow:hidden;font-family:var(--serif);font-size:var(--fs);line-height:1.5;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.page-body p{margin:0 0 .55em}
+.page-body p.brk,.page-body blockquote.brk,.page-body .li.brk{text-align-last:justify;margin-bottom:0}
+.page-body h3{font-size:1.22em;font-weight:600;color:var(--accent);margin:.7em 0 .35em;line-height:1.25;text-align:left}
+.page-body h4{font-size:1.06em;font-weight:600;margin:.6em 0 .3em;text-align:left}
+.page-body .li{position:relative;padding-left:1.1em;margin:0 0 .3em;text-align:left}
+.page-body .li::before{content:"•";position:absolute;left:.2em;color:var(--accent)}
+.page-body blockquote{margin:0 0 .55em;padding-left:.8em;border-left:3px solid var(--gold);font-style:italic}
+.page-body a{color:var(--accent)}
+.page-body code{font-size:.85em;background:var(--paper2);padding:0 .25em;border-radius:3px}
+.math-display{margin:.35em 0 .6em;text-align:center;overflow-x:auto;overflow-y:hidden}
+.katex{font-size:1.04em}
+.katex-display{margin:0}
+
+/* Mở chương */
+.chap-open{text-align:center;padding-top:9%;margin-bottom:1.1em}
+.co-num{font-family:var(--ui);font-size:calc(var(--fs)*.72);letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
+.co-title{font-family:var(--serif);font-weight:600;font-size:1.65em;line-height:1.2;margin:.35em 0 .4em;text-align:center}
+.co-sum{font-style:italic;color:var(--muted);text-align:center!important;margin:0 .5em .5em!important}
+.co-meta{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted)}
+.co-orn{color:var(--gold);font-size:1.3em;margin-top:.3em}
+.badge{display:inline-block;background:var(--accent);color:var(--paper);font-family:var(--ui);font-size:10px;font-weight:600;letter-spacing:.06em;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+
+/* Hộp, câu hỏi, media */
+.box{border:1px solid var(--line);border-left:4px solid var(--idea);background:var(--paper2);border-radius:6px;padding:.55em .8em .3em;margin:.4em 0 .8em;text-align:left}
+.box.def{border-left-color:var(--def)} .box.sum{border-left-color:var(--sum)}
+.box-t{font-family:var(--ui);font-size:calc(var(--fs)*.68);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--idea);margin-bottom:.25em}
+.box.def .box-t{color:var(--def)} .box.sum .box-t{color:var(--sum)}
+.box p{margin:0 0 .35em}
+.qa{border:1px dashed var(--accent);border-radius:8px;padding:.5em .8em;margin:.4em 0 .8em;text-align:left}
+.qa-k{font-family:var(--ui);font-size:calc(var(--fs)*.66);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.qa-q{margin:.2em 0 .35em}
+.qa-btn{font-family:var(--ui);font-size:calc(var(--fs)*.72);border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:14px;padding:2px 12px}
+.qa-btn:hover{background:var(--accent);color:var(--paper)}
+.media{display:flex;align-items:center;gap:.7em;border:1px solid var(--line);background:var(--paper2);border-radius:10px;padding:.5em .7em;margin:.4em 0 .8em;cursor:pointer;text-align:left;font-family:var(--ui);font-size:calc(var(--fs)*.78)}
+.media:hover{border-color:var(--accent)}
+.media .ic{flex:none;width:2.3em;height:2.3em;border-radius:50%;background:var(--accent);color:var(--paper);display:grid;place-items:center;font-size:1em}
+.media b{display:block;font-weight:600}
+.media small{color:var(--muted)}
+.yt{position:relative;margin:.4em 0 .8em;cursor:pointer;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.85;display:block}
+.yt .play{position:absolute;inset:0;display:grid;place-items:center}
+.yt .play span{width:3.2em;height:2.3em;background:#e33;color:#fff;border-radius:.6em;display:grid;place-items:center;font-size:1.1em;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.yt .cap{position:absolute;left:0;right:0;bottom:0;padding:.4em .7em;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-family:var(--ui);font-size:calc(var(--fs)*.72)}
+figure.img{margin:.4em 0 .8em;text-align:center}
+figure.img img{width:100%;height:calc(var(--ph)*.3);object-fit:contain;display:block}
+figcaption{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted);text-align:center;margin-top:.3em;line-height:1.35}
+.widget{margin:.4em 0 .8em;border:1px solid var(--line);border-radius:10px;padding:.4em;background:var(--paper2)}
+.widget canvas{width:100%;height:calc(var(--ph)*.3);display:block}
+.uc-ctl{display:flex;align-items:center;gap:.5em;font-family:var(--ui);font-size:calc(var(--fs)*.68);padding:.25em .2em 0}
+.uc-ctl input{flex:1;accent-color:var(--accent);min-width:60px}
+.uc-play{border:none;background:var(--accent);color:var(--paper);border-radius:50%;width:2em;height:2em;flex:none}
+.uc-read{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.uc-read b.s{color:var(--sin)} .uc-read b.c{color:var(--cos)}
+
+/* Mục lục trong sách */
+.toc-h{font-family:var(--serif);font-size:1.5em;text-align:center;margin:.6em 0 .8em;font-weight:600}
+.toc-e{display:flex;align-items:baseline;gap:.4em;color:var(--ink);text-decoration:none;cursor:pointer;margin:0 0 .55em;text-align:left}
+.toc-e .t{flex:0 1 auto}
+.toc-e .t small{display:block;font-family:var(--ui);font-size:.66em;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.toc-e .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-.3em);min-width:1em}
+.toc-e:hover .t{color:var(--accent)}
+
+/* Bìa */
+.page.cover{background:radial-gradient(ellipse at 40% 25%,var(--cover),var(--cover2))!important;color:#efe2c2}
+.cover-in{position:absolute;inset:calc(var(--ph)*.035);border:1.5px solid rgba(201,164,92,.55);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8% 9%;font-family:var(--serif)}
+.cover-in::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,164,92,.25)}
+.cv-top{font-family:var(--ui);font-size:calc(var(--fs)*.62);letter-spacing:.3em;color:var(--gold)}
+.cover-in svg{width:42%;margin:6% 0 4%}
+.cover-in h1{font-weight:600;font-size:calc(var(--fs)*2.5);line-height:1.05;margin:0;color:#f6ead0}
+.cv-sub{font-style:italic;font-size:calc(var(--fs)*1.15);color:var(--gold);margin:.3em 0 .9em}
+.cv-tag{font-size:calc(var(--fs)*.9);opacity:.85;max-width:90%}
+.cv-auth{margin-top:auto;font-family:var(--ui);font-size:calc(var(--fs)*.78);letter-spacing:.08em}
+.cv-upd{font-family:var(--ui);font-size:calc(var(--fs)*.62);opacity:.7;margin-top:.4em}
+.cv-new{font-family:var(--ui);font-size:calc(var(--fs)*.68);margin-top:.8em;background:rgba(201,164,92,.15);border-radius:12px;padding:.35em .9em;cursor:pointer}
+.cv-new:hover{background:rgba(201,164,92,.3)}
+
+/* Ngăn kéo mục lục */
+.drawer{position:fixed;inset:0;z-index:50;display:flex}
+.drawer .scrim{flex:1;background:rgba(0,0,0,.45)}
+.drawer .panel{order:-1;width:min(360px,88vw);background:var(--paper);color:var(--ink);height:100%;overflow:auto;padding:18px 18px 30px;box-shadow:6px 0 30px rgba(0,0,0,.4);animation:slide .25s}
+@keyframes slide{from{transform:translateX(-100%)}}
+.panel h2{font-family:var(--serif);font-size:24px;margin:4px 0 2px}
+.panel .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.dl{display:block;width:100%;text-align:left;border:none;background:none;color:var(--ink);padding:10px 8px;border-radius:8px;border-bottom:1px solid var(--line)}
+.dl:hover{background:var(--paper2)}
+.dl small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.dl .pg{float:right;color:var(--muted);font-size:13px}
+.panel .opts{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.panel .opts button{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:13px}
+.panel .opts button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.panel .tolink{display:block;margin-top:18px;color:var(--accent);font-size:14px;text-decoration:none}
+
+/* Trình phát âm thanh */
+#player{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;width:min(560px,94vw);background:#1b1612;color:#efe6d2;border:1px solid rgba(201,164,92,.4);border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#player .pl-t{flex:1;min-width:0;font-size:13px}
+#player .pl-t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player input{width:100%;accent-color:var(--gold)}
+#player span{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+#player button{background:none;border:none;color:#efe6d2;font-size:18px;width:32px}
+
+/* Hộp thoại */
+#modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .mbox{background:var(--paper);color:var(--ink);border-radius:12px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px;position:relative;font-family:var(--serif);font-size:18px;line-height:1.5}
+#modal .mbox.video{padding:0;background:#000;max-width:960px}
+#modal .mbox.video iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+#modal .mx{position:absolute;top:6px;right:8px;border:none;background:none;font-size:22px;color:inherit;z-index:2}
+#modal .mbox.video .mx{color:#fff;top:-36px;right:0}
+#modal h3{font-family:var(--ui);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:90;background:#1b1612;color:#efe6d2;border-radius:10px;padding:10px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:90vw}
+
+#measure{position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none}
+
+/* ---------- Bàn viết tác giả ---------- */
+#desk{position:fixed;inset:0;overflow:auto;background:#f4f1ea;color:#262019;font-family:var(--ui);font-size:14px}
+[data-theme=night] #desk{background:#141210;color:#e6dcc8}
+.dtop{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;background:#2a211b;color:#f3e9d6;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.dtop .brand{font-family:var(--serif);font-size:20px;margin-right:6px}
+.dtop .st{font-size:12px;opacity:.75}
+.dtop .sp{flex:1}
+.btn{border:1px solid #cfc3ad;background:#fff;color:#262019;border-radius:8px;padding:6px 12px;font-size:13px;text-decoration:none;display:inline-block}
+.btn:hover{border-color:#8c3a14}
+.btn.pri{background:#8c3a14;border-color:#8c3a14;color:#fff}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn.dg{color:#b3261e}
+[data-theme=night] .btn{background:#2a2622;color:#e6dcc8;border-color:#4a4239}
+[data-theme=night] .btn.pri{background:#b4572a;border-color:#b4572a;color:#fff}
+.dmain{display:grid;grid-template-columns:320px 1fr;gap:18px;padding:18px;max-width:1300px;margin:0 auto}
+@media (max-width:860px){.dmain{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e2d9c8;border-radius:12px;padding:14px;margin-bottom:14px}
+[data-theme=night] .card{background:#1d1a17;border-color:#3a342c}
+.card h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8c3a14}
+[data-theme=night] .card h3{color:#e09a6a}
+.fl{display:block;font-size:12px;color:#7d705d;margin:8px 0 3px}
+.in,.ta,.sel{width:100%;border:1px solid #d8cdb9;border-radius:8px;padding:7px 9px;font:inherit;background:#fffdf8;color:inherit}
+[data-theme=night] .in,[data-theme=night] .ta,[data-theme=night] .sel{background:#15130f;border-color:#3a342c}
+.ta{resize:vertical;min-height:70px;font-family:var(--ui);font-size:14px;line-height:1.55}
+.chl{list-style:none;margin:0;padding:0}
+.chl li{display:flex;align-items:center;gap:4px;padding:7px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.chl li:hover{background:#f6efe2}
+[data-theme=night] .chl li:hover{background:#26221d}
+.chl li.on{border-color:#8c3a14;background:#fbf3e6}
+[data-theme=night] .chl li.on{background:#2a221c}
+.chl li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chl li .n small{display:block;color:#9a8f7c;font-size:11px}
+.blk{border:1px solid #e2d9c8;border-radius:10px;margin-bottom:10px;background:#fffdf9}
+[data-theme=night] .blk{background:#191714;border-color:#3a342c}
+.blk-h{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #eee4d3;font-size:12px;font-weight:600;color:#8c3a14}
+[data-theme=night] .blk-h{border-color:#3a342c;color:#e09a6a}
+.blk-h .sp{flex:1}
+.blk-b{padding:8px 10px 10px}
+.hint{font-size:12px;color:#8a7f6c;line-height:1.5;margin-top:6px}
+.addbar{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border:2px dashed #d8cdb9;border-radius:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thumb{max-width:220px;border-radius:6px;margin-top:6px;display:block}
+.links code{background:#f2ebdd;padding:2px 6px;border-radius:5px;word-break:break-all;font-size:12px}
+[data-theme=night] .links code{background:#26221d}
+details.gh summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ================= TRANG ĐỘC GIẢ ================= -->
+<div id="reader" hidden>
+  <div class="bar">
+    <button class="ib" id="bToc" title="Mục lục">☰</button>
+    <button class="ib" id="bPrev" title="Trang trước">‹</button>
+    <div class="ttl"><span id="tTitle">Toán Học Sống</span><small id="tPage"></small></div>
+    <button class="ib" id="bNext" title="Trang sau">›</button>
+    <button class="ib" id="bFont" title="Cỡ chữ">Aa</button>
+    <button class="ib" id="bTheme" title="Nền giấy / ban đêm">◐</button>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="stagewrap" id="stagewrap">
+    <div class="preview-banner" id="pvBanner" hidden>Đang xem <b>bản nháp</b><a href="#tac-gia">Về bàn viết</a><a href="#" id="pvExit">Xem bản đã xuất bản</a></div>
+    <div class="loading" id="loading">Đang dàn trang…</div>
+    <div class="book" id="book">
+      <div class="page left" id="pA"></div>
+      <div class="page right" id="pB"></div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<!-- ================= BÀN VIẾT TÁC GIẢ ================= -->
+<div id="desk" hidden></div>
+
+<div id="player" hidden>
+  <button id="plBtn">⏸</button>
+  <div class="pl-t"><div id="plTitle"></div><input type="range" id="plSeek" min="0" max="1000" value="0"></div>
+  <span id="plTime">0:00</span>
+  <button id="plClose" title="Tắt">✕</button>
+</div>
+<audio id="audio" preload="none"></audio>
+<div id="modal" hidden><div class="mbox"></div></div>
+<div id="toast" hidden></div>
+<div id="measure"></div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script type="application/json" id="default-book">{"title": "Toán Học Sống", "subtitle": "Sách toán sống thời AI", "author": "S.S. DUYMT · Dr.rer.nat Mai Thế Duy", "tagline": "Một cuốn sách không bao giờ viết xong — mỗi bài mới là một trang mới.", "updated": "2026-12-03", "chapters": [{"id": "loi-ngo", "kicker": "Lời ngỏ", "title": "Cuốn sách lớn lên cùng người đọc", "date": "2026-12-03", "summary": "", "blocks": [{"type": "text", "md": "Các em thân mến,\n\nĐây là một **cuốn sách sống**. Nó không in một lần rồi nằm yên trên giá. Mỗi khi thầy có một bài giảng mới, một câu hỏi mới hay một bản ghi âm mới, cuốn sách sẽ dày thêm vài trang.\n\nCác em đọc nó như đọc một cuốn sách thật: lật từng trang, dừng lại ở những câu hỏi, bấm vào để nghe lời giảng hay xem video, và tự tay xoay những hình vẽ chuyển động.\n\nToán học không phải là những công thức để thuộc lòng. Toán học là **cách nhìn thấy bản chất** đằng sau những công thức ấy. Mong cuốn sách này giúp các em nhìn thấy điều đó."}, {"type": "note", "style": "idea", "title": "Cách đọc sách", "md": "- Chạm vào mép phải trang (hoặc phím →) để lật sang trang sau, mép trái để lật lại.\n- Nút ☰ mở Mục lục; nút **Aa** đổi cỡ chữ; nút ◐ đổi nền giấy / ban đêm.\n- Bấm vào thẻ ♪ để nghe, thẻ ▶ để xem video, nút *Xem gợi ý* để mở lời giải."}]}, {"id": "ham-sin-cos", "title": "Hàm sin và hàm cos — bóng của một chuyển động quay", "date": "2026-12-03", "summary": "Từ câu vè «Sin đi học, Cos không hư» đến bản chất: sin và cos là phép chiếu của chuyển động quay xuống không gian một chiều.", "blocks": [{"type": "text", "md": "Chào các em. Hôm nay thầy giảng cho các em về **hàm sin** và **hàm cos** — hai viên gạch nền móng của toàn bộ lượng giác. Thầy sẽ đi từ điều quen thuộc nhất mà các em đã học, rồi đi sâu xuống bản chất của chúng."}, {"type": "audio", "url": "https://voca.ro/1eNfhwToIo0A", "caption": "Nghe bản ghi âm bài giảng"}, {"type": "text", "md": "## 1. Định nghĩa quen thuộc: trong tam giác vuông\nKhi mới làm quen với lượng giác, sin và cos được định nghĩa dựa trên **tam giác vuông**. Với một góc nhọn $\\alpha$ của tam giác vuông:\n$$\\sin\\alpha = \\frac{\\text{cạnh đối}}{\\text{cạnh huyền}}, \\qquad \\cos\\alpha = \\frac{\\text{cạnh kề}}{\\text{cạnh huyền}}.$$"}, {"type": "note", "style": "def", "title": "Câu vè ghi nhớ", "md": "- **Sin đi học**: chữ *đ*‑*h* nhắc ta *đối* chia *huyền*.\n- **Cos không hư**: chữ *k*‑*h* nhắc ta *kề* chia *huyền*.\n- **Tan đoàn kết**: *đối* chia *kề*.\n- **Cot kết đoàn**: *kề* chia *đối*."}, {"type": "text", "md": "Tan và cot được suy ra từ sin và cos:\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}, \\qquad \\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}.$$\nĐó là bốn hàm lượng giác cơ bản."}, {"type": "question", "label": "Câu hỏi suy ngẫm", "q": "Trong một tam giác vuông, góc nhọn $\\alpha$ có thể lớn đến bao nhiêu? Vậy nếu chỉ dùng định nghĩa này, $\\sin 120^\\circ$ hay $\\cos 400^\\circ$ có nghĩa gì không?", "a": "Góc nhọn của tam giác vuông luôn nhỏ hơn $90^\\circ$. Vì vậy định nghĩa bằng tam giác vuông chỉ nói được về những góc từ $0^\\circ$ đến $90^\\circ$. Với $120^\\circ$, $400^\\circ$ hay một góc âm, không có tam giác vuông nào chứa chúng — ta cần một định nghĩa **rộng hơn** và **sâu hơn**."}, {"type": "text", "md": "## 2. Bản chất: phép chiếu của một chuyển động quay\nKhi góc không còn là góc trong tam giác nữa, định nghĩa cũ trở nên khó trình bày. Lý do là bản chất của sin và cos **không nằm ở tam giác**."}, {"type": "note", "style": "idea", "title": "Ý tưởng cốt lõi", "md": "Sin và cos là **phép chiếu của một chuyển động quay xuống không gian một chiều**."}, {"type": "text", "md": "Hãy tưởng tượng một điểm $M$ chạy vòng quanh một đường tròn tâm $O$. Người ta **chuẩn hóa** đường tròn ấy có bán kính bằng $1$ — gọi là **đường tròn đơn vị** — để khi chia tỉ lệ thì mọi thứ trở nên đơn giản: cạnh huyền $OM$ luôn bằng $1$, nên tỉ số chính là độ dài.\n- **cos α** là *cái bóng* của điểm $M$ chiếu xuống **trục hoành**.\n- **sin α** là *cái bóng* của điểm $M$ chiếu lên **trục tung**.\n\nNói gọn lại: $M = (\\cos\\alpha,\\ \\sin\\alpha)$."}, {"type": "widget", "name": "unit-circle", "caption": "Kéo thanh trượt hoặc bấm ▶ để điểm M quay. Hãy nhìn hai cái bóng: bóng đỏ trên trục tung là sin, bóng xanh trên trục hoành là cos."}, {"type": "text", "md": "## 3. Quay bao nhiêu độ cũng được\nVì đây là một chuyển động quay, điểm $M$ có thể quay mãi, rất nhiều vòng. Quay $360^\\circ$ là đúng một vòng: $M$ trở về điểm xuất phát, nên\n$$\\cos 360^\\circ = 1, \\qquad \\sin 360^\\circ = 0.$$\nQuay tiếp thì hai cái bóng lặp lại y như cũ:\n$$\\sin(\\alpha + 360^\\circ) = \\sin\\alpha, \\qquad \\cos(\\alpha + 360^\\circ) = \\cos\\alpha.$$\nQuay ngược chiều kim đồng hồ ta được góc dương, quay cùng chiều kim đồng hồ ta được góc âm. Góc bao nhiêu độ cũng được — và góc nào cũng có sin, có cos.\n\nVới góc nhọn, định nghĩa mới **trùng khớp** với định nghĩa cũ: hạ $MH$ vuông góc với trục hoành, tam giác $OMH$ vuông tại $H$ có cạnh huyền $OM = 1$, nên «đối trên huyền» chính là $MH = \\sin\\alpha$. Đường tròn đơn vị không thay thế tam giác vuông — nó **mở rộng** tam giác vuông."}, {"type": "text", "md": "## 4. Tan và cot vẫn như thế\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}\\quad (\\cos\\alpha \\neq 0),$$\n$$\\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}\\quad (\\sin\\alpha \\neq 0).$$\nNền tảng cơ bản là **sin và cos**. Tan và cot chỉ là tỉ số giữa hai cái bóng."}, {"type": "question", "label": "Câu hỏi", "q": "Vì sao $\\tan 90^\\circ$ không xác định?", "a": "Ở góc $90^\\circ$, điểm $M$ nằm ở đỉnh đường tròn, cái bóng của nó trên trục hoành thu về điểm $O$: $\\cos 90^\\circ = 0$. Khi đó $\\tan 90^\\circ = \\dfrac{\\sin 90^\\circ}{\\cos 90^\\circ}$ là phép chia cho $0$, nên không xác định."}, {"type": "question", "label": "Câu hỏi khám phá", "q": "Nhìn tam giác vuông $OMH$ trong đường tròn đơn vị và nhớ lại định lí Pythagore: em tìm được hệ thức nào giữa $\\sin\\alpha$ và $\\cos\\alpha$? Hệ thức ấy có còn đúng khi $\\alpha = 400^\\circ$ không?", "a": "Điểm $M = (\\cos\\alpha, \\sin\\alpha)$ luôn nằm trên đường tròn bán kính $1$, tức là $x^2 + y^2 = 1$. Do đó\n$$\\sin^2\\alpha + \\cos^2\\alpha = 1$$\nđúng với **mọi** góc $\\alpha$, kể cả $400^\\circ$ — vì dù quay bao nhiêu vòng, $M$ vẫn ở trên đường tròn."}, {"type": "note", "style": "sum", "title": "Tổng kết", "md": "- Định nghĩa cũ: tỉ số các cạnh trong tam giác vuông — chỉ dùng được cho góc nhọn.\n- Bản chất: sin, cos là **bóng của chuyển động quay** trên đường tròn đơn vị, chiếu lên trục tung và xuống trục hoành.\n- Nhờ vậy góc nào cũng có sin, cos; chúng lặp lại sau mỗi vòng $360^\\circ$.\n- $\\tan = \\sin/\\cos$, $\\cot = \\cos/\\sin$ — nền tảng vẫn là sin và cos."}, {"type": "text", "md": "Bài giảng hôm nay kết thúc tại đây. Hẹn gặp lại các em ở trang tiếp theo của cuốn sách."}]}]}</script>
+<script>
+"use strict";
+/* =====================================================================
+   SÁCH TOÁN SỐNG — một tệp, không cần máy chủ.
+   - Độc giả:  index.html           (đọc book.json đã xuất bản)
+   - Tác giả:  index.html#tac-gia   (soạn nháp, lưu trong trình duyệt,
+                                     xuất bản book.json lên GitHub)
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LS = { draft: "lbm.draft.v1", gh: "lbm.github.v1", prefs: "lbm.prefs.v1" };
+const SS_PREVIEW = "lbm.preview";
+const store = {
+  get(k, s = localStorage) { try { return JSON.parse(s.getItem(k)); } catch (e) { return null; } },
+  set(k, v, s = localStorage) { try { s.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k, s = localStorage) { try { s.removeItem(k); } catch (e) {} }
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function fmtDate(s) { if (!s) return ""; const [y, m, d] = String(s).slice(0, 10).split("-"); return d && m ? `${+d} tháng ${+m}, ${y}` : s; }
+function isNew(s) { if (!s) return false; const t = Date.parse(s); return !isNaN(t) && (Date.now() - t) / 864e5 <= 14; }
+
+let prefs = Object.assign({ fs: 1, theme: "paper" }, store.get(LS.prefs) || {});
+let PUBLISHED = null, BOOK = null, DRAFT = null, mode = "";
+
+/* ---------------- Liên kết âm thanh & video ---------------- */
+function vocarooId(u) { const m = String(u).match(/(?:voca\.ro|vocaroo\.com)\/(?:embed\/|i\/)?([A-Za-z0-9]{6,})/); return m ? m[1] : null; }
+function audioSrc(u) {
+  const v = vocarooId(u); if (v) return "https://media1.vocaroo.com/mp3/" + v;
+  const g = String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/); if (g) return "https://drive.google.com/uc?export=download&id=" + g[1];
+  const d = String(u).match(/^(https:\/\/www\.dropbox\.com\/.*?)(\?.*)?$/); if (d) return d[1] + "?raw=1";
+  return u;
+}
+function ytId(u) { const m = String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null); }
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+
+/* ---------------- Markdown nhỏ + công thức KaTeX ---------------- */
+let MATH = [];
+function renderTex(tex, display) {
+  try { if (window.katex) return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: "ignore" }); } catch (e) {}
+  return "<code>" + esc(tex) + "</code>";
+}
+function mathTok(tex, display) { MATH.push(renderTex(tex.trim(), display)); return "⟦" + (MATH.length - 1) + "⟧"; }
+const expand = t => String(t).replace(/⟦(\d+)⟧/g, (m, n) => MATH[+n] || "");
+function inline(s) {
+  s = String(s ?? "").replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => mathTok(t, true)).replace(/\$([^$\n]+?)\$/g, (m, t) => mathTok(t, false));
+  s = esc(s);
+  return s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/(^|[^*\w])\*([^*\s](?:[^*]*?[^*\s])?)\*/g, "$1<em>$2</em>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+/* Trả về danh sách phần tử (để chia trang được) */
+function mdBlocks(src) {
+  const out = [], lines = String(src || "").replace(/\r/g, "").split("\n"); let para = [];
+  const flush = () => { if (para.length) { out.push({ tag: "p", tpl: inline(para.join(" ")), split: true }); para = []; } };
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim(); let m;
+    if (!t) { flush(); continue; }
+    if (t.startsWith("$$") && !/^\$\$[\s\S]+\$\$.+/.test(t)) {
+      flush(); let buf = t.slice(2), j = i;
+      while (!buf.trimEnd().endsWith("$$") && j + 1 < lines.length) { j++; buf += "\n" + lines[j]; }
+      i = j; buf = buf.trim().replace(/\$\$$/, "");
+      out.push({ tag: "div", cls: "math-display", tpl: mathTok(buf, true) }); continue;
+    }
+    if ((m = t.match(/^(#{2,3})\s+(.*)$/))) { flush(); out.push({ tag: m[1].length === 2 ? "h3" : "h4", tpl: inline(m[2]), keep: true }); continue; }
+    if ((m = t.match(/^[-*•]\s+(.*)$/))) { flush(); out.push({ tag: "div", cls: "li", tpl: inline(m[1]), split: true }); continue; }
+    if ((m = t.match(/^(\d+)[.)]\s+(.*)$/))) { flush(); out.push({ tag: "div", cls: "li", tpl: "<b>" + m[1] + ".</b> " + inline(m[2]), split: true }); continue; }
+    if ((m = t.match(/^>\s?(.*)$/))) { flush(); out.push({ tag: "blockquote", tpl: inline(m[1]), split: true }); continue; }
+    para.push(t);
+  }
+  flush(); return out;
+}
+function mdHTML(src) {
+  return mdBlocks(src).map(d => `<${d.tag}${d.cls ? ` class="${d.cls}"` : ""}>${expand(d.tpl)}</${d.tag}>`).join("");
+}
+
+/* ---------------- Dựng phần tử cho từng khối nội dung ---------------- */
+const NOTE_TITLES = { idea: "Ý tưởng cốt lõi", def: "Định nghĩa", sum: "Tổng kết" };
+function chapterNumber(book, ci) { let n = 0; for (let i = 0; i <= ci; i++) if (!book.chapters[i].kicker) n++; return n; }
+function chapterKicker(book, ci) { const ch = book.chapters[ci]; return ch.kicker || "Bài " + chapterNumber(book, ci); }
+
+function chapterElements(book, ci) {
+  const ch = book.chapters[ci], els = [];
+  els.push({ tag: "div", cls: "chap-open", anchor: ch.id + ":h",
+    html: `<div class="co-num">${esc(chapterKicker(book, ci))}</div><h2 class="co-title">${expand(inline(ch.title))}</h2>` +
+          (ch.summary ? `<p class="co-sum">${expand(inline(ch.summary))}</p>` : "") +
+          `<div class="co-meta">${esc(fmtDate(ch.date))}${isNew(ch.date) ? '<span class="badge">Mới</span>' : ""}</div><div class="co-orn">❦</div>` });
+  (ch.blocks || []).forEach((b, bi) => {
+    const a = ch.id + ":" + bi;
+    switch (b.type) {
+      case "text": mdBlocks(b.md).forEach(e => els.push(Object.assign(e, { anchor: a }))); break;
+      case "note": els.push({ tag: "aside", cls: "box " + (b.style || "idea"), anchor: a,
+        html: `<div class="box-t">${esc(b.title || NOTE_TITLES[b.style] || "Ghi nhớ")}</div>${mdHTML(b.md)}` }); break;
+      case "question": els.push({ tag: "div", cls: "qa", anchor: a,
+        html: `<div class="qa-k">${esc(b.label || "Câu hỏi")}</div><div class="qa-q">${mdHTML(b.q)}</div>` +
+              (String(b.a || "").trim() ? `<button class="qa-btn" data-qa="${ci}:${bi}">Xem gợi ý</button>` : "") }); break;
+      case "audio": if (b.url) els.push({ tag: "div", cls: "media", anchor: a, attrs: { "data-audio": b.url, "data-title": b.caption || "Âm thanh" },
+        html: `<span class="ic">▶</span><span><b>♪ ${esc(b.caption || "Nghe âm thanh")}</b><small>${esc(hostOf(b.url))} · bấm để nghe</small></span>` }); break;
+      case "youtube": { const id = ytId(b.url || ""); if (id) els.push({ tag: "div", cls: "yt", anchor: a, attrs: { "data-yt": id },
+        html: `<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><div class="play"><span>▶</span></div>${b.caption ? `<div class="cap">${esc(b.caption)}</div>` : ""}` }); break; }
+      case "image": if (b.url) els.push({ tag: "figure", cls: "img", anchor: a,
+        html: `<img alt="${esc(b.caption || "")}" src="${esc(b.url)}">${b.caption ? `<figcaption>${expand(inline(b.caption))}</figcaption>` : ""}` }); break;
+      case "widget": els.push({ tag: "figure", cls: "widget", anchor: a,
+        html: `<canvas class="uc"></canvas><div class="uc-ctl"><button class="uc-play" title="Quay">▶</button><input class="uc-range" type="range" min="-360" max="1080" step="1"><span class="uc-read"></span></div>` +
+              (b.caption ? `<figcaption>${expand(inline(b.caption))}</figcaption>` : "") }); break;
+    }
+  });
+  return els;
+}
+function mk(d) {
+  const el = document.createElement(d.tag || "div");
+  if (d.cls) el.className = d.cls;
+  el.innerHTML = d.tpl != null ? expand(d.tpl) : d.html;
+  if (d.anchor) el.dataset.anchor = d.anchor;
+  if (d.keep) el.dataset.keep = "1";
+  if (d.attrs) for (const k in d.attrs) el.setAttribute(k, d.attrs[k]);
+  return el;
+}
+
+/* ---------------- Dàn trang ---------------- */
+let pages = [], chapterStart = {}, spread = true, view = 0, busy = false;
+
+function splitTpl(tpl, k, tokens) {
+  const stack = [];
+  for (let i = 0; i < k; i++) {
+    const t = tokens[i];
+    if (t[0] === "<") {
+      if (t[1] === "/") stack.pop();
+      else if (!/\/>$/.test(t) && !/^<(br|img|hr|wbr)\b/i.test(t)) stack.push(t);
+    }
+  }
+  const close = stack.slice().reverse().map(t => "</" + t.match(/^<([a-z0-9]+)/i)[1] + ">").join("");
+  return [tokens.slice(0, k).join("").trimEnd() + close, stack.join("") + tokens.slice(k).join("").trimStart()];
+}
+function cover(book) {
+  const last = [...book.chapters].reverse().find(c => !c.kicker) || book.chapters[book.chapters.length - 1];
+  const n = book.chapters.filter(c => !c.kicker).length;
+  return `<div class="cover-in">
+    <div class="cv-top">SÁCH TOÁN SỐNG · THỜI AI</div>
+    <svg viewBox="-60 -60 120 120" fill="none" stroke="#c9a45c" stroke-width="1.4">
+      <line x1="-56" y1="0" x2="56" y2="0" opacity=".5"/><line x1="0" y1="-56" x2="0" y2="56" opacity=".5"/>
+      <circle r="44"/><circle r="44" stroke-dasharray="2 5" opacity=".4" transform="scale(1.18)"/>
+      <line x1="0" y1="0" x2="31.1" y2="-31.1"/><line x1="31.1" y1="-31.1" x2="31.1" y2="0" stroke-dasharray="3 3"/>
+      <line x1="31.1" y1="-31.1" x2="0" y2="-31.1" stroke-dasharray="3 3"/>
+      <line x1="0" y1="0" x2="31.1" y2="0" stroke="#5aa7e6" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="-31.1" stroke="#ef6b5b" stroke-width="3"/>
+      <circle cx="31.1" cy="-31.1" r="3.5" fill="#c9a45c"/><path d="M12 0 A12 12 0 0 0 8.5 -8.5"/>
+    </svg>
+    <h1>${esc(book.title)}</h1><div class="cv-sub">${esc(book.subtitle || "")}</div>
+    <div class="cv-tag">${esc(book.tagline || "")}</div>
+    <div class="cv-auth">${esc(book.author || "")}</div>
+    <div class="cv-upd">Cập nhật ${esc(fmtDate(book.updated || today()))} · ${n} bài</div>
+    ${last ? `<div class="cv-new" data-go="${esc(last.id)}">Bài mới nhất: ${esc(last.title)} →</div>` : ""}
+  </div>`;
+}
+function shell(head, body, i) {
+  return `<div class="page-inner"><div class="rhead">${head}</div><div class="page-body">${body}</div><div class="folio">${i}</div></div>`;
+}
+function fitWide(el) {            // co nhỏ công thức quá rộng cho vừa trang
+  if (!el.classList.contains("math-display")) return;
+  for (let k = 0; k < 3 && el.scrollWidth > el.clientWidth + 1; k++) {
+    const cur = parseFloat(el.style.fontSize) || 1;
+    el.style.fontSize = Math.max(0.5, cur * el.clientWidth / el.scrollWidth * 0.97).toFixed(3) + "em";
+  }
+}
+function paginate(book) {
+  MATH = []; pages = []; chapterStart = {};
+  const meas = $("#measure");
+  meas.innerHTML = `<div class="page right" style="position:relative;left:0">${shell("Đo", "", 0)}</div>`;
+  const body = $(".page-body", meas);
+  let cur = null;
+  const over = () => body.scrollHeight > body.clientHeight + 1;
+  const newPage = (kind, head) => { cur = { kind, head, anchor: null }; body.innerHTML = ""; };
+  const commit = () => { if (cur) { cur.html = body.innerHTML; pages.push(cur); cur = null; } };
+  const mark = d => { if (!cur.anchor && d.anchor) cur.anchor = d.anchor; };
+
+  function place(d) {
+    let el = mk(d); body.appendChild(el); fitWide(el);
+    if (!over()) { mark(d); return; }
+    body.removeChild(el);
+    const empty = body.children.length === 0;
+    if (d.split && d.tpl != null) {          // cắt đoạn văn qua trang
+      const tokens = d.tpl.split(/(<[^>]+>|\s+)/).filter(s => s !== "");
+      const words = tokens.filter(t => t[0] !== "<" && t.trim()).length;
+      let lo = 1, hi = tokens.length - 1, best = 0;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1, [a] = splitTpl(d.tpl, mid, tokens);
+        const t = mk(Object.assign({}, d, { tpl: a })); body.appendChild(t);
+        const ok = !over(); body.removeChild(t);
+        if (ok) { best = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      const wBefore = tokens.slice(0, best).filter(t => t[0] !== "<" && t.trim()).length;
+      if (best > 0 && (empty || (wBefore >= 4 && words - wBefore >= 3))) {
+        const [a, b] = splitTpl(d.tpl, best, tokens);
+        const first = mk(Object.assign({}, d, { tpl: a })); first.classList.add("brk"); body.appendChild(first); mark(d);
+        const head = cur.head; commit(); newPage("text", head);
+        place(Object.assign({}, d, { tpl: b })); return;
+      }
+    }
+    if (empty) { body.appendChild(el); mark(d); return; } // quá lớn: đặt luôn
+    const carry = [], last = body.lastElementChild;
+    if (last && last.dataset.keep && body.children.length > 1) { body.removeChild(last); carry.push(last); }
+    const head = cur.head; commit(); newPage("text", head);
+    carry.forEach(c => { body.appendChild(c); if (!cur.anchor) cur.anchor = c.dataset.anchor; });
+    place(d);
+  }
+
+  pages.push({ kind: "cover", html: cover(book), anchor: "cover" });
+  // Mục lục
+  newPage("toc", "Mục lục"); cur.anchor = "toc";
+  place({ tag: "div", cls: "toc-h", html: "Mục lục" });
+  book.chapters.forEach((ch, ci) => place({ tag: "a", cls: "toc-e", attrs: { "data-go": ch.id },
+    html: `<span class="t"><small>${esc(chapterKicker(book, ci))}${isNew(ch.date) ? '<span class="badge">Mới</span>' : ""}</small>${expand(inline(ch.title))}</span><span class="dots"></span><span class="pn" data-pn="${esc(ch.id)}">000</span>` }));
+  commit();
+  // Các bài
+  book.chapters.forEach((ch, ci) => {
+    newPage("chapter", esc(chapterKicker(book, ci) + " · " + ch.title));
+    chapterStart[ch.id] = pages.length;
+    chapterElements(book, ci).forEach(place);
+    commit();
+  });
+  pages.forEach(p => { if (p.kind === "toc") p.html = p.html.replace(/data-pn="([^"]*)">000</g, (m, id) => `data-pn="${id}">${chapterStart[id] ?? ""}<`); });
+  meas.innerHTML = "";
+}
+function pageMarkup(i) {
+  const p = pages[i];
+  if (!p) return { cls: "void", html: "" };
+  if (p.kind === "cover") return { cls: "cover", html: p.html };
+  return { cls: "", html: shell(p.head || esc(BOOK.title), p.html, i) };
+}
+
+/* ---------------- Hiển thị & lật trang ---------------- */
+const viewCount = () => spread ? Math.floor(pages.length / 2) + 1 : pages.length;
+const viewOfPage = i => spread ? Math.floor((i + 1) / 2) : i;
+const firstPageOfView = v => spread ? Math.max(0, 2 * v - 1) : v;
+function fill(el, i, side) {
+  const r = pageMarkup(i);
+  el.className = "page " + side + (r.cls ? " " + r.cls : "");
+  el.innerHTML = r.html;
+}
+function setStatic(l, r) {
+  const A = $("#pA"), B = $("#pB");
+  if (spread) { A.hidden = false; fill(A, l, "left"); fill(B, r, "right"); }
+  else { A.hidden = true; fill(B, r, "right"); }
+}
+function renderView() {
+  view = Math.max(0, Math.min(view, viewCount() - 1));
+  if (spread) setStatic(2 * view - 1, 2 * view); else setStatic(null, view);
+  afterRender();
+}
+function afterRender() {
+  const fp = firstPageOfView(view), n = pages.length;
+  $("#bPrev").disabled = view === 0; $("#bNext").disabled = view >= viewCount() - 1;
+  const shown = spread ? [2 * view - 1, 2 * view].filter(i => i >= 0 && i < n) : [view];
+  $("#tPage").textContent = shown[0] === 0 ? "Bìa sách" : "Trang " + shown.join("–") + " / " + (n - 1);
+  $("#prog").style.width = (n > 1 ? (Math.max(...shown) / (n - 1)) * 100 : 0) + "%";
+  if (mode === "reader") history.replaceState(null, "", fp > 0 ? "#trang-" + fp : location.pathname + location.search);
+  UC.sync();
+}
+function flip(dir) {
+  if (busy || !pages.length) return;
+  const nv = view + dir;
+  if (nv < 0 || nv >= viewCount()) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { view = nv; renderView(); return; }
+  busy = true;
+  const book = $("#book"), leaf = document.createElement("div");
+  leaf.className = "leaf";
+  leaf.innerHTML = '<div class="face front"><div class="page"></div></div><div class="face back"><div class="page"></div></div>';
+  const F = $(".front .page", leaf), Bk = $(".back .page", leaf);
+  let from, to;
+  if (spread) {
+    if (dir > 0) { setStatic(2 * view - 1, 2 * view + 2); fill(F, 2 * view, "right"); fill(Bk, 2 * view + 1, "left");
+      leaf.style.left = "var(--pw)"; leaf.style.transformOrigin = "left center"; from = 0; to = -180; }
+    else { setStatic(2 * view - 3, 2 * view); fill(F, 2 * view - 1, "left"); fill(Bk, 2 * view - 2, "right");
+      leaf.style.left = "0"; leaf.style.transformOrigin = "right center"; from = 0; to = 180; }
+  } else {
+    leaf.style.left = "0"; leaf.style.transformOrigin = "left center";
+    if (dir > 0) { setStatic(null, view + 1); fill(F, view, "right"); fill(Bk, -1, "right"); Bk.className = "page right"; from = 0; to = -180; }
+    else { setStatic(null, view); fill(F, view - 1, "right"); fill(Bk, -1, "right"); Bk.className = "page right"; from = -180; to = 0; }
+  }
+  book.appendChild(leaf);
+  UC.sync();
+  leaf.style.transform = `rotateY(${from}deg)`;
+  leaf.getBoundingClientRect();
+  leaf.classList.add("go");
+  leaf.style.transform = `rotateY(${to}deg)`;
+  let done = false;
+  const end = () => { if (done) return; done = true; leaf.remove(); view = nv; renderView(); busy = false; };
+  leaf.addEventListener("transitionend", end); setTimeout(end, 950);
+}
+function goPage(i, animate = true) {
+  const v = viewOfPage(Math.max(0, Math.min(i, pages.length - 1)));
+  if (animate && Math.abs(v - view) === 1) return flip(v - view);
+  view = v; renderView();
+}
+function goChapter(id) { if (chapterStart[id] != null) goPage(chapterStart[id]); }
+
+/* Kích thước trang theo màn hình */
+function measureSize() {
+  const W = innerWidth - 24, H = innerHeight - 52 - 2 - 24;
+  spread = innerWidth >= 900 && innerWidth > innerHeight * 1.05;
+  let pw, ph;
+  if (spread) { ph = Math.min(H, (W / 2) / 0.7, 900); pw = ph * 0.7; }
+  else if (innerWidth < 600) { pw = Math.min(W + 12, 520); ph = H + 8; }
+  else { ph = Math.min(H, 1000); pw = Math.min(W, ph * 0.72); }
+  pw = Math.floor(pw); ph = Math.floor(ph);
+  const fs = Math.max(14.5, Math.min(20, pw * 0.0405)) * [0.88, 1, 1.13, 1.27][prefs.fs];
+  const r = document.documentElement.style;
+  r.setProperty("--pw", pw + "px"); r.setProperty("--ph", ph + "px"); r.setProperty("--fs", fs.toFixed(2) + "px");
+  $("#book").classList.toggle("single", !spread);
+}
+function currentAnchor() { const p = pages[firstPageOfView(view)] || pages[firstPageOfView(view) + 1]; return p ? p.anchor : null; }
+function layout(keep = true, targetPage = null) {
+  if (!BOOK) return;
+  const anchor = keep ? currentAnchor() : null;
+  measureSize(); paginate(BOOK);
+  $("#loading").hidden = true;
+  let idx = 0;
+  if (targetPage != null) idx = targetPage;
+  else if (anchor) { const f = pages.findIndex(p => p.anchor === anchor); if (f >= 0) idx = f; }
+  view = viewOfPage(Math.min(idx, pages.length - 1)); renderView();
+  $("#tTitle").textContent = BOOK.title; document.title = BOOK.title + " — " + (BOOK.subtitle || "Sách toán sống");
+}
+
+/* ---------------- Hình động: đường tròn đơn vị ---------------- */
+const UC = {
+  angle: 30, playing: false, last: 0,
+  css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); },
+  sync() {
+    $$(".uc-range").forEach(r => { if (+r.value !== Math.round(this.angle)) r.value = Math.round(this.angle); });
+    $$(".uc-play").forEach(b => b.textContent = this.playing ? "⏸" : "▶");
+    const a = this.angle * Math.PI / 180, f = x => (Math.abs(x) < 5e-4 ? 0 : x).toFixed(3).replace(".", ",");
+    const lap = Math.floor(this.angle / 360) + 1;
+    $$(".uc-read").forEach(s => s.innerHTML = `α = ${Math.round(this.angle)}°${this.angle >= 360 ? " (vòng " + lap + ")" : this.angle < 0 ? " (quay âm)" : ""} · <b class="s">sin ${f(Math.sin(a))}</b> · <b class="c">cos ${f(Math.cos(a))}</b>`);
+    $$("canvas.uc").forEach(c => this.draw(c));
+  },
+  draw(c) {
+    const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return;
+    const dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+    const ink = this.css("--ink"), mu = this.css("--muted"), S = this.css("--sin"), C = this.css("--cos"), G = this.css("--gold");
+    const R = Math.max(20, Math.min(h / 2 - 16, w * 0.21)), cx = R + 22, cy = h / 2;
+    const a = this.angle * Math.PI / 180, mx = cx + R * Math.cos(a), my = cy - R * Math.sin(a);
+    x.lineWidth = 1; x.strokeStyle = mu; x.globalAlpha = .6;
+    x.beginPath(); x.moveTo(cx - R - 14, cy); x.lineTo(cx + R + 14, cy); x.moveTo(cx, cy - R - 12); x.lineTo(cx, cy + R + 12); x.stroke();
+    x.globalAlpha = 1; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke();
+    // cung góc
+    x.strokeStyle = G; x.lineWidth = 1.5; x.beginPath();
+    const turns = Math.abs(a) / (2 * Math.PI);
+    for (let k = 0; k < Math.min(Math.ceil(turns), 4); k++) {
+      const r0 = R * (0.2 + 0.06 * k), seg = Math.min(1, turns - k) * 2 * Math.PI * Math.sign(a);
+      x.moveTo(cx + r0, cy); x.arc(cx, cy, r0, 0, -seg, seg > 0);
+    }
+    x.stroke();
+    // đồ thị bên phải
+    const gx0 = cx + R + 34, gx1 = w - 20;
+    if (gx1 - gx0 > 70) {
+      const D = 720, tx = d => gx0 + (d / D) * (gx1 - gx0);
+      x.strokeStyle = mu; x.lineWidth = 1; x.globalAlpha = .6; x.beginPath(); x.moveTo(gx0, cy); x.lineTo(gx1, cy); x.moveTo(gx0, cy - R); x.lineTo(gx0, cy + R); x.stroke();
+      x.fillStyle = mu; x.font = "10px " + this.css("--ui"); x.textAlign = "center";
+      [180, 360, 540, 720].forEach(d => { x.fillText(d + "°", tx(d), cy + R + 12); x.beginPath(); x.moveTo(tx(d), cy - 3); x.lineTo(tx(d), cy + 3); x.stroke(); });
+      x.globalAlpha = .35; x.lineWidth = 1.2;
+      [[S, Math.sin], [C, Math.cos]].forEach(([col, fn]) => { x.strokeStyle = col; x.beginPath(); for (let d = 0; d <= D; d += 4) { const yy = cy - R * fn(d * Math.PI / 180); d ? x.lineTo(tx(d), yy) : x.moveTo(tx(d), yy); } x.stroke(); });
+      x.globalAlpha = 1;
+      const dm = ((this.angle % D) + D) % D;
+      x.strokeStyle = S; x.lineWidth = 2.2; x.beginPath();
+      for (let d = 0; d <= dm; d += 3) { const yy = cy - R * Math.sin(d * Math.PI / 180); d ? x.lineTo(tx(d), yy) : x.moveTo(tx(d), yy); }
+      x.stroke();
+      x.setLineDash([2, 4]); x.strokeStyle = S; x.globalAlpha = .5; x.lineWidth = 1; x.beginPath(); x.moveTo(mx, my); x.lineTo(tx(dm), my); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+      x.fillStyle = S; x.beginPath(); x.arc(tx(dm), my, 4, 0, 7); x.fill();
+    }
+    // hình chiếu
+    x.setLineDash([4, 4]); x.strokeStyle = mu; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(mx, my); x.lineTo(mx, cy); x.moveTo(mx, my); x.lineTo(cx, my); x.stroke(); x.setLineDash([]);
+    x.lineWidth = 4; x.lineCap = "round";
+    x.strokeStyle = C; x.beginPath(); x.moveTo(cx, cy); x.lineTo(mx, cy); x.stroke();
+    x.strokeStyle = S; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, my); x.stroke();
+    x.lineWidth = 1.8; x.strokeStyle = ink; x.beginPath(); x.moveTo(cx, cy); x.lineTo(mx, my); x.stroke();
+    x.fillStyle = ink; x.beginPath(); x.arc(mx, my, 4.5, 0, 7); x.fill();
+    x.font = "italic 13px " + this.css("--serif"); x.textAlign = "left";
+    x.fillText("M", mx + (Math.cos(a) >= 0 ? 7 : -16), my + (Math.sin(a) >= 0 ? -6 : 14));
+    x.fillText("O", cx - 13, cy + 13);
+    x.font = "11px " + this.css("--ui");
+    x.fillStyle = C; x.fillText("cos", (cx + mx) / 2 - 9, cy + (Math.sin(a) >= 0 ? 14 : -6));
+    x.fillStyle = S; x.fillText("sin", cx + (Math.cos(a) >= 0 ? -24 : 5), (cy + my) / 2 + 4);
+  },
+  toggle() {
+    this.playing = !this.playing; this.last = performance.now();
+    if (this.playing) { if (this.angle >= 1080) this.angle = 0; requestAnimationFrame(t => this.tick(t)); }
+    this.sync();
+  },
+  tick(t) {
+    if (!this.playing) return;
+    this.angle += Math.min(50, t - this.last) * 0.06; this.last = t;
+    if (this.angle >= 1080) { this.angle = 1080; this.playing = false; }
+    this.sync(); if (this.playing) requestAnimationFrame(tt => this.tick(tt));
+  }
+};
+document.addEventListener("input", e => { if (e.target.classList.contains("uc-range")) { UC.playing = false; UC.angle = +e.target.value; UC.sync(); } });
+
+/* ---------------- Âm thanh, video, hộp thoại ---------------- */
+const audio = $("#audio");
+let audioMeta = null;
+const mmss = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+function playAudio(url, title) {
+  audioMeta = { url, title };
+  $("#player").hidden = false; $("#plTitle").textContent = "♪ " + (title || "Âm thanh"); $("#plBtn").textContent = "⏳";
+  audio.src = audioSrc(url);
+  audio.play().catch(() => {});
+}
+audio.addEventListener("playing", () => $("#plBtn").textContent = "⏸");
+audio.addEventListener("pause", () => $("#plBtn").textContent = "▶");
+audio.addEventListener("ended", () => $("#plBtn").textContent = "▶");
+audio.addEventListener("timeupdate", () => { $("#plTime").textContent = mmss(audio.currentTime) + " / " + mmss(audio.duration); if (audio.duration) $("#plSeek").value = audio.currentTime / audio.duration * 1000; });
+audio.addEventListener("error", () => {
+  if (!audioMeta) return;
+  const v = vocarooId(audioMeta.url);
+  $("#player").hidden = true;
+  if (v) openModal(`<h3>♪ ${esc(audioMeta.title || "Âm thanh")}</h3><iframe width="100%" height="70" src="https://vocaroo.com/embed/${v}?autoplay=1" frameborder="0" allow="autoplay"></iframe><p style="font-size:14px"><a href="${esc(audioMeta.url)}" target="_blank" rel="noopener">Mở trên Vocaroo ↗</a></p>`);
+  else { toast("Không phát được tệp âm thanh này. Đang mở liên kết gốc…"); window.open(audioMeta.url, "_blank"); }
+});
+$("#plBtn").onclick = () => audio.paused ? audio.play() : audio.pause();
+$("#plSeek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; };
+$("#plClose").onclick = () => { audio.pause(); $("#player").hidden = true; };
+
+function openModal(html, cls = "") {
+  const m = $("#modal"), b = $(".mbox", m);
+  b.className = "mbox " + cls; b.innerHTML = `<button class="mx" title="Đóng">✕</button>` + html; m.hidden = false;
+}
+function closeModal() { const m = $("#modal"); m.hidden = true; $(".mbox", m).innerHTML = ""; }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.classList.contains("mx")) closeModal(); });
+function toast(msg, ms = 3200) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, ms); }
+function openYouTube(id) { openModal(`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`, "video"); }
+
+/* ---------------- Tương tác với trang sách ---------------- */
+const INTERACTIVE = "a,button,input,canvas,select,textarea,.media,.yt,.widget,.cv-new,[data-go]";
+$("#stagewrap").addEventListener("click", e => {
+  if (busy) return;
+  const t = e.target;
+  const go = t.closest("[data-go]"); if (go) { e.preventDefault(); goChapter(go.dataset.go); return; }
+  const au = t.closest("[data-audio]"); if (au) { playAudio(au.dataset.audio, au.dataset.title); return; }
+  const yt = t.closest("[data-yt]"); if (yt) { openYouTube(yt.dataset.yt); return; }
+  const qa = t.closest("[data-qa]");
+  if (qa) { const [ci, bi] = qa.dataset.qa.split(":").map(Number), b = BOOK.chapters[ci].blocks[bi];
+    MATH = MATH || []; openModal(`<h3>${esc(b.label || "Câu hỏi")} — Gợi ý</h3>${mdHTML(b.q)}<hr style="border:none;border-top:1px solid var(--line);margin:12px 0">${mdHTML(b.a)}`); return; }
+  if (t.closest(".uc-play")) { UC.toggle(); return; }
+  if (t.closest(INTERACTIVE)) return;
+  const pg = t.closest(".page"); if (!pg) return;
+  if (spread) flip(pg.classList.contains("left") ? -1 : 1);
+  else { const r = pg.getBoundingClientRect(); flip(e.clientX - r.left < r.width * 0.35 ? -1 : 1); }
+});
+let tx0 = null, ty0 = null;
+$("#stagewrap").addEventListener("touchstart", e => { if (e.target.closest("input,canvas")) { tx0 = null; return; } tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+$("#stagewrap").addEventListener("touchend", e => {
+  if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; tx0 = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) flip(dx < 0 ? 1 : -1);
+}, { passive: true });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeModal(); $("#drawer").hidden = true; return; }
+  if (mode !== "reader" || !$("#modal").hidden || e.target.closest("input,textarea,select")) return;
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); flip(1); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); flip(-1); }
+  else if (e.key === "Home") goPage(0, false);
+  else if (e.key === "End") goPage(pages.length - 1, false);
+});
+$("#bPrev").onclick = () => flip(-1);
+$("#bNext").onclick = () => flip(1);
+$("#bFont").onclick = () => { prefs.fs = (prefs.fs + 1) % 4; store.set(LS.prefs, prefs); layout(true); toast("Cỡ chữ: " + ["nhỏ", "vừa", "lớn", "rất lớn"][prefs.fs], 1200); };
+$("#bTheme").onclick = () => { prefs.theme = { paper: "night", night: "auto", auto: "paper" }[prefs.theme] || "paper"; store.set(LS.prefs, prefs); applyTheme(); toast("Nền: " + { paper: "giấy", night: "ban đêm", auto: "theo hệ thống" }[prefs.theme], 1200); };
+function applyTheme() {
+  const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper") : prefs.theme;
+  document.documentElement.dataset.theme = t; UC.sync();
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyTheme);
+
+/* Ngăn kéo mục lục */
+$("#bToc").onclick = openDrawer;
+$("#scrim").onclick = () => $("#drawer").hidden = true;
+function openDrawer() {
+  const b = BOOK;
+  $("#panel").innerHTML = `<h2>${esc(b.title)}</h2><div class="sub">${esc(b.subtitle || "")} · ${esc(b.author || "")}</div>
+    <button class="dl" data-pg="0">Bìa sách<span class="pg">—</span></button>
+    <button class="dl" data-pg="1">Mục lục<span class="pg">1</span></button>
+    ${b.chapters.map((c, ci) => `<button class="dl" data-pg="${chapterStart[c.id]}"><span class="pg">${chapterStart[c.id]}</span>${esc(chapterKicker(b, ci))}: ${esc(c.title)}${isNew(c.date) ? '<span class="badge">Mới</span>' : ""}<small>${esc(fmtDate(c.date))}</small></button>`).join("")}
+    <div class="opts">${["Nhỏ", "Vừa", "Lớn", "Rất lớn"].map((s, i) => `<button data-fs="${i}" class="${prefs.fs === i ? "on" : ""}">${s}</button>`).join("")}</div>
+    <div class="opts">${[["paper", "Nền giấy"], ["night", "Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
+    <a class="tolink" href="#tac-gia">✒ Bàn viết của tác giả</a>`;
+  $("#drawer").hidden = false;
+}
+$("#panel").addEventListener("click", e => {
+  const d = e.target.closest("[data-pg]"); if (d) { $("#drawer").hidden = true; goPage(+d.dataset.pg); return; }
+  const f = e.target.closest("[data-fs]"); if (f) { prefs.fs = +f.dataset.fs; store.set(LS.prefs, prefs); layout(true); openDrawer(); return; }
+  const th = e.target.closest("[data-th]"); if (th) { prefs.theme = th.dataset.th; store.set(LS.prefs, prefs); applyTheme(); openDrawer(); return; }
+  if (e.target.closest(".tolink")) $("#drawer").hidden = true;
+});
+$("#pvExit").onclick = e => { e.preventDefault(); sessionStorage.removeItem(SS_PREVIEW); showReader(); };
+
+/* =====================================================================
+   BÀN VIẾT TÁC GIẢ  (#tac-gia)
+   ===================================================================== */
+let sel = 0;
+const BT = { text: "¶ Đoạn văn", note: "▣ Hộp ghi nhớ", question: "? Câu hỏi", audio: "♪ Âm thanh", youtube: "▶ Video YouTube", image: "▧ Hình ảnh", widget: "◎ Hình động" };
+const NEWBLOCK = {
+  text: () => ({ type: "text", md: "" }),
+  note: () => ({ type: "note", style: "idea", title: "", md: "" }),
+  question: () => ({ type: "question", label: "Câu hỏi", q: "", a: "" }),
+  audio: () => ({ type: "audio", url: "", caption: "Nghe lời giảng" }),
+  youtube: () => ({ type: "youtube", url: "", caption: "" }),
+  image: () => ({ type: "image", url: "", caption: "" }),
+  widget: () => ({ type: "widget", name: "unit-circle", caption: "" })
+};
+function ghConf() {
+  const c = store.get(LS.gh) || {};
+  if (!c.owner && /\.github\.io$/.test(location.hostname)) c.owner = location.hostname.split(".")[0];
+  if (!c.repo && /\.github\.io$/.test(location.hostname)) c.repo = location.pathname.split("/").filter(Boolean)[0] || (c.owner + ".github.io");
+  return Object.assign({ owner: "", repo: "", branch: "main", path: "book.json", token: "" }, c);
+}
+const draftDirty = () => JSON.stringify(DRAFT) !== JSON.stringify(PUBLISHED);
+function saveDraft() {
+  store.set(LS.draft, DRAFT);
+  const s = $("#dst"); if (s) s.textContent = (draftDirty() ? "● Có thay đổi chưa xuất bản" : "✓ Trùng bản đã xuất bản") + " · lưu nháp " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+}
+const saveSoon = debounce(saveDraft, 400);
+const chap = () => DRAFT.chapters[sel];
+
+function readerURL() { return location.origin + location.pathname; }
+function renderDesk() {
+  sel = Math.max(0, Math.min(sel, DRAFT.chapters.length - 1));
+  const ch = chap(), g = ghConf();
+  $("#desk").innerHTML = `
+  <div class="dtop">
+    <span class="brand">✒ Bàn viết của tác giả</span><span class="st" id="dst"></span><span class="sp"></span>
+    <button class="btn" data-act="preview">👁 Xem thử trong sách</button>
+    <button class="btn" data-act="export">⬇ Tải book.json</button>
+    <button class="btn" data-act="import">⬆ Nhập JSON</button>
+    <button class="btn pri" data-act="publish">🚀 Xuất bản lên GitHub</button>
+    <a class="btn" href="#" data-act="reader">📖 Trang sách</a>
+  </div>
+  <div class="dmain">
+    <aside>
+      <div class="card"><h3>Thông tin sách</h3>
+        <label class="fl">Tên sách</label><input class="in" data-k="book.title" value="${esc(DRAFT.title)}">
+        <label class="fl">Phụ đề</label><input class="in" data-k="book.subtitle" value="${esc(DRAFT.subtitle || "")}">
+        <label class="fl">Tác giả</label><input class="in" data-k="book.author" value="${esc(DRAFT.author || "")}">
+        <label class="fl">Lời đề trên bìa</label><input class="in" data-k="book.tagline" value="${esc(DRAFT.tagline || "")}">
+      </div>
+      <div class="card"><h3>Các bài (${DRAFT.chapters.length})</h3>
+        <ul class="chl">${DRAFT.chapters.map((c, i) => `<li class="${i === sel ? "on" : ""}" data-act="sel" data-i="${i}">
+          <span class="n">${esc(chapterKicker(DRAFT, i))}: ${esc(c.title || "(chưa đặt tên)")}<small>${esc(fmtDate(c.date))}</small></span>
+          <button class="btn sm" data-act="chUp" data-i="${i}" title="Lên">↑</button><button class="btn sm" data-act="chDown" data-i="${i}" title="Xuống">↓</button></li>`).join("")}</ul>
+        <div style="margin-top:10px;display:flex;gap:6px"><button class="btn pri" data-act="chAdd">＋ Thêm bài mới</button></div>
+      </div>
+      <div class="card links"><h3>Cặp liên kết</h3>
+        <div class="fl">Độc giả đọc sách:</div><code>${esc(readerURL())}</code>
+        <div class="fl">Tác giả soạn bài:</div><code>${esc(readerURL())}#tac-gia</code>
+        <div class="fl">Liên kết thẳng tới bài đang soạn:</div><code>${esc(readerURL())}#bai-${esc(ch.id)}</code>
+      </div>
+      <div class="card"><details class="gh" ${g.token ? "" : "open"}><summary>Kết nối GitHub</summary>
+        <div class="row2"><div><label class="fl">Chủ kho (owner)</label><input class="in" data-k="gh.owner" value="${esc(g.owner)}" placeholder="maitheduy"></div>
+        <div><label class="fl">Kho (repo)</label><input class="in" data-k="gh.repo" value="${esc(g.repo)}" placeholder="sach-toan-song"></div></div>
+        <div class="row2"><div><label class="fl">Nhánh</label><input class="in" data-k="gh.branch" value="${esc(g.branch)}"></div>
+        <div><label class="fl">Tệp dữ liệu</label><input class="in" data-k="gh.path" value="${esc(g.path)}"></div></div>
+        <label class="fl">Mã truy cập (fine-grained token, quyền Contents: Read and write)</label>
+        <input class="in" type="password" data-k="gh.token" value="${esc(g.token)}" placeholder="github_pat_…">
+        <div class="hint">Mã chỉ lưu trong trình duyệt này, không nằm trong sách. Ai không có mã thì vẫn soạn nháp được nhưng không xuất bản được.</div>
+      </details></div>
+      <div class="card"><h3>Bản nháp</h3><button class="btn dg" data-act="discard">Bỏ nháp, tải lại bản đã xuất bản</button></div>
+    </aside>
+    <main>
+      <div class="card"><h3>${esc(chapterKicker(DRAFT, sel))}</h3>
+        <label class="fl">Tiêu đề bài</label><input class="in" data-k="ch.title" value="${esc(ch.title)}" style="font-size:16px;font-weight:600">
+        <div class="row2"><div><label class="fl">Ngày đăng</label><input class="in" type="date" data-k="ch.date" value="${esc(ch.date || "")}"></div>
+        <div><label class="fl">Nhãn thay cho «Bài n» (để trống nếu là bài thường)</label><input class="in" data-k="ch.kicker" value="${esc(ch.kicker || "")}" placeholder="vd: Lời ngỏ, Phụ lục"></div></div>
+        <label class="fl">Lời dẫn ngắn (hiện ở trang mở bài)</label><textarea class="ta" data-k="ch.summary" rows="2">${esc(ch.summary || "")}</textarea>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-act="preview">👁 Xem bài này trong sách</button><button class="btn dg" data-act="chDel">Xóa bài</button></div>
+      </div>
+      ${(ch.blocks || []).map((b, i) => blockEditor(b, i)).join("")}
+      <div class="addbar"><b style="width:100%;font-size:12px;color:#8a7f6c">Thêm khối vào cuối bài:</b>${Object.keys(BT).map(t => `<button class="btn" data-act="add" data-t="${t}">${BT[t]}</button>`).join("")}</div>
+      <div class="hint" style="margin-top:10px">Cách viết: dòng trống tách đoạn · <code>## Tiêu đề mục</code> · <code>**đậm**</code> · <code>*nghiêng*</code> · <code>- gạch đầu dòng</code> · <code>&gt; trích dẫn</code> · <code>$công thức$</code> trong dòng · <code>$$công thức$$</code> riêng dòng · <code>[chữ](https://liên-kết)</code></div>
+    </main>
+  </div>`;
+  $$("#desk textarea").forEach(autoGrow);
+  saveDraft();
+}
+function blockEditor(b, i) {
+  const k = f => `data-k="blk.${i}.${f}"`;
+  let body = "";
+  switch (b.type) {
+    case "text": body = `<textarea class="ta" ${k("md")} rows="5">${esc(b.md)}</textarea>`; break;
+    case "note": body = `<div class="row2"><div><label class="fl">Kiểu hộp</label><select class="sel" ${k("style")}>${[["idea", "Ý tưởng / ghi nhớ"], ["def", "Định nghĩa"], ["sum", "Tổng kết"]].map(([v, s]) => `<option value="${v}" ${b.style === v ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+        <div><label class="fl">Tiêu đề hộp</label><input class="in" ${k("title")} value="${esc(b.title || "")}"></div></div>
+        <label class="fl">Nội dung</label><textarea class="ta" ${k("md")} rows="3">${esc(b.md)}</textarea>`; break;
+    case "question": body = `<label class="fl">Nhãn</label><input class="in" ${k("label")} value="${esc(b.label || "Câu hỏi")}">
+        <label class="fl">Câu hỏi</label><textarea class="ta" ${k("q")} rows="2">${esc(b.q)}</textarea>
+        <label class="fl">Gợi ý / lời giải (độc giả bấm «Xem gợi ý» mới hiện)</label><textarea class="ta" ${k("a")} rows="3">${esc(b.a)}</textarea>`; break;
+    case "audio": body = `<label class="fl">Liên kết âm thanh</label><input class="in" ${k("url")} value="${esc(b.url)}" placeholder="https://voca.ro/…  hoặc  https://…/bai-giang.mp3">
+        <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">
+        <div style="margin-top:6px"><button class="btn sm" data-act="listen" data-i="${i}">▶ Nghe thử</button></div>
+        <div class="hint">Nhận: link Vocaroo (voca.ro/…), link trực tiếp .mp3/.m4a/.ogg, Google Drive (chia sẻ «Bất kỳ ai có đường liên kết»), Dropbox.</div>`; break;
+    case "youtube": { const id = ytId(b.url || ""); body = `<label class="fl">Liên kết YouTube</label><input class="in" ${k("url")} value="${esc(b.url)}" placeholder="https://www.youtube.com/watch?v=…  hoặc  https://youtu.be/…">
+        <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">
+        <div class="pv">${pvHTML(b)}</div>`; break; }
+    case "image": body = `<label class="fl">Liên kết ảnh (https://…)</label><input class="in" ${k("url")} value="${esc(b.url)}">
+        <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">
+        <div class="pv">${pvHTML(b)}</div><div class="hint">Mẹo: tải ảnh vào thư mục <code>img/</code> của kho GitHub rồi dùng đường dẫn <code>img/ten-anh.png</code>.</div>`; break;
+    case "widget": body = `<label class="fl">Hình động</label><select class="sel" ${k("name")}><option value="unit-circle">Đường tròn đơn vị — sin, cos là bóng của chuyển động quay</option></select>
+        <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">`; break;
+  }
+  return `<div class="blk"><div class="blk-h">${BT[b.type] || b.type}<span class="sp"></span>
+    <button class="btn sm" data-act="bUp" data-i="${i}" title="Lên">↑</button><button class="btn sm" data-act="bDown" data-i="${i}" title="Xuống">↓</button>
+    <button class="btn sm" data-act="bDup" data-i="${i}" title="Nhân đôi">⧉</button><button class="btn sm dg" data-act="bDel" data-i="${i}" title="Xóa">✕</button></div>
+    <div class="blk-b">${body}</div></div>`;
+}
+function pvHTML(b) {
+  if (b.type === "youtube") { const id = ytId(b.url || ""); return id ? `<img class="thumb" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="">` : `<div class="hint">${b.url ? "Chưa nhận ra liên kết YouTube." : "Dán liên kết để xem ảnh xem trước."}</div>`; }
+  if (b.type === "image") return b.url ? `<img class="thumb" src="${esc(b.url)}" alt="">` : "";
+  return "";
+}
+function autoGrow(t) { t.style.height = "auto"; t.style.height = Math.min(600, t.scrollHeight + 4) + "px"; }
+
+$("#desk").addEventListener("input", e => {
+  const el = e.target, key = el.dataset.k; if (!key) return;
+  if (el.tagName === "TEXTAREA") autoGrow(el);
+  const [scope, a, b] = key.split("."), v = el.value;
+  if (scope === "book") DRAFT[a] = v;
+  else if (scope === "ch") { chap()[a] = v; if (a === "title" || a === "kicker" || a === "date") { const li = $$(".chl li")[sel]; if (li) $(".n", li).innerHTML = `${esc(chapterKicker(DRAFT, sel))}: ${esc(chap().title || "(chưa đặt tên)")}<small>${esc(fmtDate(chap().date))}</small>`; } if (!chap().kicker) delete chap().kicker; }
+  else if (scope === "blk") { const blk = chap().blocks[+a]; blk[b] = v; if (b === "url") { const pv = $(".pv", el.closest(".blk")); if (pv) pv.innerHTML = pvHTML(blk); } }
+  else if (scope === "gh") { const g = ghConf(); g[a] = v.trim(); store.set(LS.gh, g); return; }
+  saveSoon();
+});
+function renderDeskKeepScroll() { const y = $("#desk").scrollTop; renderDesk(); $("#desk").scrollTop = y; }
+const swap = (arr, i, j) => { if (j < 0 || j >= arr.length) return false; [arr[i], arr[j]] = [arr[j], arr[i]]; return true; };
+
+$("#desk").addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const act = t.dataset.act, i = +t.dataset.i, ch = chap();
+  if (t.tagName === "A") e.preventDefault();
+  switch (act) {
+    case "sel": if (e.target.closest("button")) return; sel = i; renderDesk(); $("#desk").scrollTop = 0; break;
+    case "chUp": if (swap(DRAFT.chapters, i, i - 1)) { if (sel === i) sel--; else if (sel === i - 1) sel++; } renderDeskKeepScroll(); break;
+    case "chDown": if (swap(DRAFT.chapters, i, i + 1)) { if (sel === i) sel++; else if (sel === i + 1) sel--; } renderDeskKeepScroll(); break;
+    case "chAdd": DRAFT.chapters.push({ id: "b" + Date.now().toString(36), title: "Bài mới", date: today(), summary: "", blocks: [NEWBLOCK.text()] }); sel = DRAFT.chapters.length - 1; renderDesk(); $("#desk").scrollTop = 0; toast("Đã thêm bài mới ở cuối sách."); break;
+    case "chDel": if (DRAFT.chapters.length < 2) return toast("Sách cần ít nhất một bài.");
+      if (confirm("Xóa bài «" + ch.title + "»? (Chỉ xóa trong bản nháp cho đến khi bạn xuất bản)")) { DRAFT.chapters.splice(sel, 1); sel = Math.max(0, sel - 1); renderDesk(); } break;
+    case "add": ch.blocks.push(NEWBLOCK[t.dataset.t]()); renderDeskKeepScroll(); setTimeout(() => { const all = $$(".blk"); all[all.length - 1]?.scrollIntoView({ behavior: "smooth", block: "center" }); $(".in,.ta", all[all.length - 1])?.focus(); }, 50); break;
+    case "bUp": swap(ch.blocks, i, i - 1); renderDeskKeepScroll(); break;
+    case "bDown": swap(ch.blocks, i, i + 1); renderDeskKeepScroll(); break;
+    case "bDup": ch.blocks.splice(i + 1, 0, clone(ch.blocks[i])); renderDeskKeepScroll(); break;
+    case "bDel": if (confirm("Xóa khối này?")) { ch.blocks.splice(i, 1); renderDeskKeepScroll(); } break;
+    case "listen": if (ch.blocks[i].url) playAudio(ch.blocks[i].url, ch.blocks[i].caption); else toast("Hãy dán liên kết âm thanh trước."); break;
+    case "preview": saveDraft(); sessionStorage.setItem(SS_PREVIEW, "1"); location.hash = "bai-" + ch.id; break;
+    case "reader": sessionStorage.removeItem(SS_PREVIEW); location.hash = ""; route(); break;
+    case "export": { const blob = new Blob([JSON.stringify(stamp(clone(DRAFT)), null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "book.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast("Đã tải book.json — đặt tệp này cạnh index.html trong kho GitHub."); break; }
+    case "import": $("#fileIn").click(); break;
+    case "discard": if (confirm("Bỏ toàn bộ bản nháp và tải lại bản đã xuất bản?")) { store.del(LS.draft); DRAFT = clone(PUBLISHED); sel = 0; renderDesk(); } break;
+    case "publish": publish(t); break;
+  }
+});
+$("#fileIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!Array.isArray(j.chapters)) throw new Error("Thiếu danh sách chapters"); DRAFT = j; sel = 0; renderDesk(); toast("Đã nhập " + j.chapters.length + " bài vào bản nháp."); }
+  catch (err) { toast("Tệp không hợp lệ: " + err.message); }
+  e.target.value = "";
+});
+function stamp(b) { b.updated = today(); return b; }
+function b64utf8(s) { const bytes = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+async function publish(btn) {
+  const g = ghConf();
+  if (!g.owner || !g.repo || !g.token) { toast("Hãy điền Chủ kho, Kho và Mã truy cập trong mục «Kết nối GitHub»."); $("details.gh").open = true; return; }
+  const api = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${g.path.split("/").map(encodeURIComponent).join("/")}`;
+  const headers = { Authorization: "Bearer " + g.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  btn.disabled = true; const old = btn.textContent; btn.textContent = "Đang xuất bản…";
+  try {
+    let sha;
+    const r = await fetch(api + "?ref=" + encodeURIComponent(g.branch) + "&t=" + Date.now(), { headers, cache: "no-store" });
+    if (r.ok) sha = (await r.json()).sha; else if (r.status !== 404) throw new Error((await r.json()).message || r.status);
+    const data = stamp(clone(DRAFT));
+    const body = { message: "Sách sống: cập nhật «" + (chap()?.title || data.title) + "» (" + new Date().toLocaleString("vi-VN") + ")", content: b64utf8(JSON.stringify(data, null, 2)), branch: g.branch };
+    if (sha) body.sha = sha;
+    const p = await fetch(api, { method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, headers), body: JSON.stringify(body) });
+    if (!p.ok) throw new Error((await p.json()).message || p.status);
+    DRAFT = data; PUBLISHED = clone(data); saveDraft();
+    toast("✓ Đã xuất bản! GitHub Pages sẽ cập nhật cho độc giả sau khoảng 1–2 phút.", 6000);
+  } catch (err) {
+    toast("Xuất bản thất bại: " + err.message + ". Kiểm tra lại token, tên kho và nhánh.", 7000);
+  } finally { btn.disabled = false; btn.textContent = old; }
+}
+
+/* =====================================================================
+   ĐỊNH TUYẾN & KHỞI ĐỘNG
+   ===================================================================== */
+async function loadPublished() {
+  try {
+    const r = await fetch("book.json?v=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw 0; const j = await r.json(); if (!Array.isArray(j.chapters)) throw 0; return j;
+  } catch (e) { return JSON.parse($("#default-book").textContent); }
+}
+function showAuthor() {
+  mode = "desk"; $("#reader").hidden = true; $("#desk").hidden = false; $("#drawer").hidden = true;
+  DRAFT = store.get(LS.draft) || clone(PUBLISHED);
+  document.title = "Bàn viết · " + DRAFT.title;
+  renderDesk();
+}
+function showReader(target) {
+  const preview = sessionStorage.getItem(SS_PREVIEW) === "1" && store.get(LS.draft);
+  mode = "reader"; $("#desk").hidden = true; $("#reader").hidden = false;
+  $("#pvBanner").hidden = !preview;
+  BOOK = preview ? store.get(LS.draft) : PUBLISHED;
+  layout(false, target ?? 0);
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === "tac-gia") return showAuthor();
+  let target = null;
+  showReader(0);
+  if (h.startsWith("trang-")) target = +h.slice(6);
+  else if (h.startsWith("bai-") && chapterStart[h.slice(4)] != null) target = chapterStart[h.slice(4)];
+  if (target != null && !isNaN(target)) { view = viewOfPage(Math.min(target, pages.length - 1)); renderView(); }
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("resize", debounce(() => { if (mode === "reader") layout(true); }, 180));
+async function boot() {
+  applyTheme();
+  PUBLISHED = await loadPublished();
+  route();
+  const relayout = debounce(() => { if (mode === "reader") layout(true); }, 250);
+  if (document.fonts) { document.fonts.ready.then(relayout); document.fonts.addEventListener?.("loadingdone", relayout); }
+}
+boot();
+</script>
+</body>
+</html>

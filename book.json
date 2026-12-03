@@ -1,0 +1,114 @@
+{
+  "title": "Toán Học Sống",
+  "subtitle": "Sách toán sống thời AI",
+  "author": "S.S. DUYMT · Dr.rer.nat Mai Thế Duy",
+  "tagline": "Một cuốn sách không bao giờ viết xong — mỗi bài mới là một trang mới.",
+  "updated": "2026-12-03",
+  "chapters": [
+    {
+      "id": "loi-ngo",
+      "kicker": "Lời ngỏ",
+      "title": "Cuốn sách lớn lên cùng người đọc",
+      "date": "2026-12-03",
+      "summary": "",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Các em thân mến,\n\nĐây là một **cuốn sách sống**. Nó không in một lần rồi nằm yên trên giá. Mỗi khi thầy có một bài giảng mới, một câu hỏi mới hay một bản ghi âm mới, cuốn sách sẽ dày thêm vài trang.\n\nCác em đọc nó như đọc một cuốn sách thật: lật từng trang, dừng lại ở những câu hỏi, bấm vào để nghe lời giảng hay xem video, và tự tay xoay những hình vẽ chuyển động.\n\nToán học không phải là những công thức để thuộc lòng. Toán học là **cách nhìn thấy bản chất** đằng sau những công thức ấy. Mong cuốn sách này giúp các em nhìn thấy điều đó."
+        },
+        {
+          "type": "note",
+          "style": "idea",
+          "title": "Cách đọc sách",
+          "md": "- Chạm vào mép phải trang (hoặc phím →) để lật sang trang sau, mép trái để lật lại.\n- Nút ☰ mở Mục lục; nút **Aa** đổi cỡ chữ; nút ◐ đổi nền giấy / ban đêm.\n- Bấm vào thẻ ♪ để nghe, thẻ ▶ để xem video, nút *Xem gợi ý* để mở lời giải."
+        }
+      ]
+    },
+    {
+      "id": "ham-sin-cos",
+      "title": "Hàm sin và hàm cos — bóng của một chuyển động quay",
+      "date": "2026-12-03",
+      "summary": "Từ câu vè «Sin đi học, Cos không hư» đến bản chất: sin và cos là phép chiếu của chuyển động quay xuống không gian một chiều.",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chào các em. Hôm nay thầy giảng cho các em về **hàm sin** và **hàm cos** — hai viên gạch nền móng của toàn bộ lượng giác. Thầy sẽ đi từ điều quen thuộc nhất mà các em đã học, rồi đi sâu xuống bản chất của chúng."
+        },
+        {
+          "type": "audio",
+          "url": "https://voca.ro/1eNfhwToIo0A",
+          "caption": "Nghe bản ghi âm bài giảng"
+        },
+        {
+          "type": "text",
+          "md": "## 1. Định nghĩa quen thuộc: trong tam giác vuông\nKhi mới làm quen với lượng giác, sin và cos được định nghĩa dựa trên **tam giác vuông**. Với một góc nhọn $\\alpha$ của tam giác vuông:\n$$\\sin\\alpha = \\frac{\\text{cạnh đối}}{\\text{cạnh huyền}}, \\qquad \\cos\\alpha = \\frac{\\text{cạnh kề}}{\\text{cạnh huyền}}.$$"
+        },
+        {
+          "type": "note",
+          "style": "def",
+          "title": "Câu vè ghi nhớ",
+          "md": "- **Sin đi học**: chữ *đ*‑*h* nhắc ta *đối* chia *huyền*.\n- **Cos không hư**: chữ *k*‑*h* nhắc ta *kề* chia *huyền*.\n- **Tan đoàn kết**: *đối* chia *kề*.\n- **Cot kết đoàn**: *kề* chia *đối*."
+        },
+        {
+          "type": "text",
+          "md": "Tan và cot được suy ra từ sin và cos:\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}, \\qquad \\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}.$$\nĐó là bốn hàm lượng giác cơ bản."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi suy ngẫm",
+          "q": "Trong một tam giác vuông, góc nhọn $\\alpha$ có thể lớn đến bao nhiêu? Vậy nếu chỉ dùng định nghĩa này, $\\sin 120^\\circ$ hay $\\cos 400^\\circ$ có nghĩa gì không?",
+          "a": "Góc nhọn của tam giác vuông luôn nhỏ hơn $90^\\circ$. Vì vậy định nghĩa bằng tam giác vuông chỉ nói được về những góc từ $0^\\circ$ đến $90^\\circ$. Với $120^\\circ$, $400^\\circ$ hay một góc âm, không có tam giác vuông nào chứa chúng — ta cần một định nghĩa **rộng hơn** và **sâu hơn**."
+        },
+        {
+          "type": "text",
+          "md": "## 2. Bản chất: phép chiếu của một chuyển động quay\nKhi góc không còn là góc trong tam giác nữa, định nghĩa cũ trở nên khó trình bày. Lý do là bản chất của sin và cos **không nằm ở tam giác**."
+        },
+        {
+          "type": "note",
+          "style": "idea",
+          "title": "Ý tưởng cốt lõi",
+          "md": "Sin và cos là **phép chiếu của một chuyển động quay xuống không gian một chiều**."
+        },
+        {
+          "type": "text",
+          "md": "Hãy tưởng tượng một điểm $M$ chạy vòng quanh một đường tròn tâm $O$. Người ta **chuẩn hóa** đường tròn ấy có bán kính bằng $1$ — gọi là **đường tròn đơn vị** — để khi chia tỉ lệ thì mọi thứ trở nên đơn giản: cạnh huyền $OM$ luôn bằng $1$, nên tỉ số chính là độ dài.\n- **cos α** là *cái bóng* của điểm $M$ chiếu xuống **trục hoành**.\n- **sin α** là *cái bóng* của điểm $M$ chiếu lên **trục tung**.\n\nNói gọn lại: $M = (\\cos\\alpha,\\ \\sin\\alpha)$."
+        },
+        {
+          "type": "widget",
+          "name": "unit-circle",
+          "caption": "Kéo thanh trượt hoặc bấm ▶ để điểm M quay. Hãy nhìn hai cái bóng: bóng đỏ trên trục tung là sin, bóng xanh trên trục hoành là cos."
+        },
+        {
+          "type": "text",
+          "md": "## 3. Quay bao nhiêu độ cũng được\nVì đây là một chuyển động quay, điểm $M$ có thể quay mãi, rất nhiều vòng. Quay $360^\\circ$ là đúng một vòng: $M$ trở về điểm xuất phát, nên\n$$\\cos 360^\\circ = 1, \\qquad \\sin 360^\\circ = 0.$$\nQuay tiếp thì hai cái bóng lặp lại y như cũ:\n$$\\sin(\\alpha + 360^\\circ) = \\sin\\alpha, \\qquad \\cos(\\alpha + 360^\\circ) = \\cos\\alpha.$$\nQuay ngược chiều kim đồng hồ ta được góc dương, quay cùng chiều kim đồng hồ ta được góc âm. Góc bao nhiêu độ cũng được — và góc nào cũng có sin, có cos.\n\nVới góc nhọn, định nghĩa mới **trùng khớp** với định nghĩa cũ: hạ $MH$ vuông góc với trục hoành, tam giác $OMH$ vuông tại $H$ có cạnh huyền $OM = 1$, nên «đối trên huyền» chính là $MH = \\sin\\alpha$. Đường tròn đơn vị không thay thế tam giác vuông — nó **mở rộng** tam giác vuông."
+        },
+        {
+          "type": "text",
+          "md": "## 4. Tan và cot vẫn như thế\n$$\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}\\quad (\\cos\\alpha \\neq 0),$$\n$$\\cot\\alpha = \\frac{\\cos\\alpha}{\\sin\\alpha}\\quad (\\sin\\alpha \\neq 0).$$\nNền tảng cơ bản là **sin và cos**. Tan và cot chỉ là tỉ số giữa hai cái bóng."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi",
+          "q": "Vì sao $\\tan 90^\\circ$ không xác định?",
+          "a": "Ở góc $90^\\circ$, điểm $M$ nằm ở đỉnh đường tròn, cái bóng của nó trên trục hoành thu về điểm $O$: $\\cos 90^\\circ = 0$. Khi đó $\\tan 90^\\circ = \\dfrac{\\sin 90^\\circ}{\\cos 90^\\circ}$ là phép chia cho $0$, nên không xác định."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi khám phá",
+          "q": "Nhìn tam giác vuông $OMH$ trong đường tròn đơn vị và nhớ lại định lí Pythagore: em tìm được hệ thức nào giữa $\\sin\\alpha$ và $\\cos\\alpha$? Hệ thức ấy có còn đúng khi $\\alpha = 400^\\circ$ không?",
+          "a": "Điểm $M = (\\cos\\alpha, \\sin\\alpha)$ luôn nằm trên đường tròn bán kính $1$, tức là $x^2 + y^2 = 1$. Do đó\n$$\\sin^2\\alpha + \\cos^2\\alpha = 1$$\nđúng với **mọi** góc $\\alpha$, kể cả $400^\\circ$ — vì dù quay bao nhiêu vòng, $M$ vẫn ở trên đường tròn."
+        },
+        {
+          "type": "note",
+          "style": "sum",
+          "title": "Tổng kết",
+          "md": "- Định nghĩa cũ: tỉ số các cạnh trong tam giác vuông — chỉ dùng được cho góc nhọn.\n- Bản chất: sin, cos là **bóng của chuyển động quay** trên đường tròn đơn vị, chiếu lên trục tung và xuống trục hoành.\n- Nhờ vậy góc nào cũng có sin, cos; chúng lặp lại sau mỗi vòng $360^\\circ$.\n- $\\tan = \\sin/\\cos$, $\\cot = \\cos/\\sin$ — nền tảng vẫn là sin và cos."
+        },
+        {
+          "type": "text",
+          "md": "Bài giảng hôm nay kết thúc tại đây. Hẹn gặp lại các em ở trang tiếp theo của cuốn sách."
+        }
+      ]
+    }
+  ]
+}
