@@ -111,6 +111,100 @@
           "md": "Bài giảng hôm nay kết thúc tại đây. Hẹn gặp lại các em ở trang tiếp theo của cuốn sách."
         }
       ]
+    },
+    {
+      "id": "phuong-trinh-duong-thang",
+      "title": "Phương trình đường thẳng — bám vào cái bất biến",
+      "date": "2026-12-04",
+      "summary": "Không bắt đầu từ vectơ, mà từ tiên đề: hai điểm xác định một đường thẳng. Tìm cái bất biến — độ nghiêng — rồi bám vào nó để viết phương trình.",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay thầy dạy các em viết **phương trình đường thẳng** trong mặt phẳng.\n\nThầy sẽ **không** bắt đầu bằng vectơ chỉ phương hay vectơ pháp tuyến. Thầy bắt đầu từ **tiên đề** — điều đơn giản nhất mà ai cũng thấy đúng — rồi để phương trình tự hiện ra."
+        },
+        {
+          "type": "audio",
+          "url": "https://voca.ro/11GDxKLoGVrf",
+          "caption": "Nghe bản ghi âm bài giảng"
+        },
+        {
+          "type": "note",
+          "style": "def",
+          "title": "Tiên đề",
+          "md": "Qua hai điểm phân biệt có **một và chỉ một** đường thẳng.\n\nVậy một đường thẳng được xác định bởi hai điểm $M_1(x_1;\\,y_1)$ và $M_2(x_2;\\,y_2)$."
+        },
+        {
+          "type": "text",
+          "md": "## 1. Phương trình của một hình là gì?\nTrước khi viết, ta phải hiểu mình đang tìm cái gì. Phương trình của một đối tượng hình học là **mối quan hệ giữa các tọa độ** của những điểm thuộc nó — chỉ vậy thôi.\n\nVới đường thẳng: lấy một điểm $M$ bất kì trên đó, có hoành độ $x$ và tung độ $y$. Mối quan hệ giữa $x$ và $y$ mà mọi điểm của đường thẳng đều thỏa mãn — và chỉ những điểm ấy thỏa mãn — chính là **phương trình của đường thẳng**."
+        },
+        {
+          "type": "note",
+          "style": "idea",
+          "title": "Ghi nhớ",
+          "md": "Phương trình $=$ mối quan hệ giữa các tọa độ."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi nối bài",
+          "q": "Ở Bài 1, điểm $M(\\cos\\alpha;\\ \\sin\\alpha)$ luôn nằm trên đường tròn đơn vị. Vậy mối quan hệ giữa $x$ và $y$ của mọi điểm trên đường tròn đơn vị là gì?",
+          "a": "Mọi điểm trên đường tròn đơn vị cách $O$ đúng một đơn vị, nên\n$$x^2 + y^2 = 1.$$\nĐó là **phương trình đường tròn đơn vị** — cũng là một mối quan hệ giữa các tọa độ, chẳng khác gì cách ta sắp làm với đường thẳng."
+        },
+        {
+          "type": "text",
+          "md": "## 2. Cái gì là bất biến?\nĐể tìm được mối quan hệ giữa các tọa độ, ta tự hỏi: **đối với một đường thẳng, cái gì không bao giờ thay đổi?** Tìm ra rồi thì bám chặt vào cái bất biến đó, bám vào tính chất đó, mối quan hệ sẽ lộ ra.\n\nCâu trả lời: **độ nghiêng**. Dùng thước nối $M_1$ với $M_2$, rồi đặt một điểm $M(x;\\,y)$ bất kì trên đoạn thẳng ấy. Dù $M$ ở đâu, góc nghiêng $\\alpha$ của đường so với phương nằm ngang vẫn không đổi. Đường thẳng không gãy khúc — nó *thẳng* chính vì độ nghiêng của nó không đổi."
+        },
+        {
+          "type": "note",
+          "style": "idea",
+          "title": "Phương pháp",
+          "md": "Muốn viết phương trình: **tìm cái bất biến**, rồi **bám vào cái bất biến** đó."
+        },
+        {
+          "type": "text",
+          "md": "## 3. Đo độ nghiêng bằng tỉ số\nĐộ nghiêng là một **tỉ lệ**: đi ngang bao nhiêu thì lên (hay xuống) bấy nhiêu.\n\nNhìn từ $M_1$ sang $M$: đi ngang $x - x_1$, đi lên $y - y_1$. Độ nghiêng là\n$$\\frac{y - y_1}{x - x_1}.$$\nBây giờ nhìn từ $M$ sang $M_2$: đi ngang $x_2 - x$, đi lên $y_2 - y$. Độ nghiêng là\n$$\\frac{y_2 - y}{x_2 - x}.$$\nVì độ nghiêng là bất biến, hai tỉ số này **phải bằng nhau**. Cho chúng bằng nhau, ta được ngay phương trình đường thẳng:"
+        },
+        {
+          "type": "note",
+          "style": "sum",
+          "title": "Phương trình đường thẳng qua hai điểm",
+          "md": "$$\\frac{y - y_1}{x - x_1} = \\frac{y_2 - y}{x_2 - x}$$"
+        },
+        {
+          "type": "widget",
+          "name": "line-slope",
+          "caption": "Kéo điểm M. Khi M nằm trên đường thẳng, hai tỉ số độ nghiêng (đỏ và xanh) luôn bằng nhau. Kéo M lệch ra ngoài: hai tỉ số khác nhau và đường M₁MM₂ thành đường gấp khúc."
+        },
+        {
+          "type": "text",
+          "md": "## 4. Làm gọn phương trình\nHai tỉ số bằng nhau thì cũng bằng tỉ số của tổng tử trên tổng mẫu:\n$$\\frac{y-y_1}{x-x_1} = \\frac{y_2-y}{x_2-x} = \\frac{(y-y_1)+(y_2-y)}{(x-x_1)+(x_2-x)} = \\frac{y_2-y_1}{x_2-x_1}.$$\nTức là độ nghiêng từ $M_1$ đến $M$ bằng độ nghiêng của cả đoạn $M_1M_2$. Ta được dạng quen thuộc trong sách giáo khoa:\n$$\\frac{x - x_1}{x_2 - x_1} = \\frac{y - y_1}{y_2 - y_1}.$$"
+        },
+        {
+          "type": "text",
+          "md": "### Ví dụ\nViết phương trình đường thẳng qua $M_1(1;\\,1)$ và $M_2(5;\\,4)$ — chính là hai điểm trong hình động ở trên.\n\nĐộ nghiêng của cả đoạn là $\\dfrac{4-1}{5-1} = \\dfrac{3}{4}$, nên\n$$\\frac{y-1}{x-1} = \\frac{3}{4} \\iff 3x - 4y + 1 = 0.$$\nKiểm tra: $M_1$ cho $3 - 4 + 1 = 0$, $M_2$ cho $15 - 16 + 1 = 0$. Cả hai điểm đều thỏa mãn."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi",
+          "q": "Nếu $x_1 = x_2$ thì chuyện gì xảy ra với tỉ số độ nghiêng? Đường thẳng khi đó có phương trình là gì?",
+          "a": "Khi $x_1 = x_2$, đường thẳng **thẳng đứng**: đi ngang $0$ mà vẫn đi lên, nên tỉ số độ nghiêng có mẫu bằng $0$ — không xác định. Mọi điểm trên đường có cùng hoành độ, nên phương trình là\n$$x = x_1.$$\nĐể khỏi phải chia, ta nhân chéo và viết\n$$(y_2 - y_1)(x - x_1) - (x_2 - x_1)(y - y_1) = 0,$$\ndạng này đúng cho **mọi** trường hợp, kể cả đường thẳng đứng."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi khám phá",
+          "q": "Khai triển dạng nhân chéo ở trên thành $ax + by + c = 0$. Hai số $(a;\\,b)$ liên hệ thế nào với vectơ $\\overrightarrow{M_1M_2}$?",
+          "a": "Ta có $a = y_2 - y_1$ và $b = -(x_2 - x_1)$. Tích vô hướng\n$$(a;\\,b)\\cdot\\overrightarrow{M_1M_2} = (y_2-y_1)(x_2-x_1) - (x_2-x_1)(y_2-y_1) = 0,$$\nnên $(a;\\,b)$ **vuông góc** với $\\overrightarrow{M_1M_2}$: đó chính là **vectơ pháp tuyến**, còn $\\overrightarrow{M_1M_2}$ là **vectơ chỉ phương**.\n\nThế là hai khái niệm thầy không dùng lúc đầu đã tự xuất hiện. Vectơ không phải là điểm xuất phát — nó là thứ ta **khám phá ra** khi bám vào cái bất biến."
+        },
+        {
+          "type": "note",
+          "style": "sum",
+          "title": "Tổng kết",
+          "md": "- Tiên đề: hai điểm $M_1$, $M_2$ xác định một đường thẳng.\n- Phương trình của một hình là mối quan hệ giữa các tọa độ.\n- Cái bất biến của đường thẳng là **độ nghiêng** — bám vào đó: $\\dfrac{y-y_1}{x-x_1} = \\dfrac{y_2-y}{x_2-x}$.\n- Gọn lại: $\\dfrac{x-x_1}{x_2-x_1} = \\dfrac{y-y_1}{y_2-y_1}$; nhân chéo để dùng được cho mọi trường hợp."
+        },
+        {
+          "type": "text",
+          "md": "Bài giảng hôm nay kết thúc tại đây. Lần sau, khi gặp một hình mới, các em hãy tự hỏi trước tiên: **cái gì ở nó là bất biến?**"
+        }
+      ]
     }
   ]
 }
