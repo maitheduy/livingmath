@@ -205,6 +205,95 @@
           "md": "Bài giảng hôm nay kết thúc tại đây. Lần sau, khi gặp một hình mới, các em hãy tự hỏi trước tiên: **cái gì ở nó là bất biến?**"
         }
       ]
+    },
+    {
+      "id": "phuong-trinh-mat-phang",
+      "title": "Phương trình mặt phẳng trong ℝ³ — hai độ nghiêng không đổi",
+      "date": "2026-12-04",
+      "summary": "Đi lên một chiều: từ tiên đề ba điểm, hỏi lại câu hỏi cũ — cái gì là bất biến? Đường thẳng có một độ nghiêng, mặt phẳng có hai. Bám vào đó, phương trình và vectơ pháp tuyến tự hiện ra.",
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Ở Bài 2, thầy trò mình viết phương trình đường thẳng bằng một câu hỏi duy nhất: **cái gì là bất biến?** Câu trả lời là độ nghiêng.\n\nHôm nay ta đi lên một chiều, sang không gian $\\mathbb{R}^3$, để viết **phương trình mặt phẳng**. Vẫn không bắt đầu từ vectơ pháp tuyến. Vẫn bắt đầu từ tiên đề, vẫn hỏi đúng câu hỏi ấy — và xem điều gì xảy ra."
+        },
+        {
+          "type": "note",
+          "style": "def",
+          "title": "Tiên đề",
+          "md": "Qua ba điểm **không thẳng hàng** có **một và chỉ một** mặt phẳng.\n\nVậy một mặt phẳng được xác định bởi ba điểm $M_1(x_1;\\,y_1;\\,z_1)$, $M_2(x_2;\\,y_2;\\,z_2)$, $M_3(x_3;\\,y_3;\\,z_3)$ không thẳng hàng."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi suy ngẫm",
+          "q": "Vì sao cần ba điểm mà không phải hai? Và vì sao ba điểm ấy phải **không thẳng hàng**?",
+          "a": "Qua hai điểm có vô số mặt phẳng — hình dung một cuốn sách mở, các trang xoay quanh gáy sách: gáy là đường thẳng qua hai điểm, mỗi trang là một mặt phẳng chứa nó. Điểm thứ ba nằm ngoài gáy sách sẽ «chốt» lại đúng một trang.\n\nNếu điểm thứ ba lại nằm trên gáy (ba điểm thẳng hàng), nó không chốt được gì — ta vẫn còn vô số mặt phẳng."
+        },
+        {
+          "type": "text",
+          "md": "## 1. Phương trình mặt phẳng là gì?\nNhư mọi lần: phương trình của một hình là **mối quan hệ giữa các tọa độ**. Lấy điểm $M(x;\\,y;\\,z)$ bất kì trên mặt phẳng. Mối quan hệ giữa $x$, $y$, $z$ mà mọi điểm của mặt phẳng — và chỉ chúng — thỏa mãn, chính là **phương trình mặt phẳng**.\n\nĐiểm khác duy nhất so với Bài 2: bây giờ có **ba** tọa độ."
+        },
+        {
+          "type": "text",
+          "md": "## 2. Cái gì là bất biến?\nThử mang cái bất biến cũ sang: mặt phẳng có một độ nghiêng không đổi không?\n\n**Không.** Hãy nghĩ tới một mái nhà. Đi dọc theo nóc mái thì phẳng lì, độ nghiêng bằng $0$. Đi thẳng xuống theo mái thì rất dốc. Cùng một mặt phẳng, nhưng **độ nghiêng phụ thuộc vào hướng đi**. Vậy độ nghiêng «chung chung» không còn là bất biến.\n\nNhưng nếu ta **cố định hướng đi** thì sao? Đi theo hướng trục $x$ ở bất cứ chỗ nào trên mái, độ nghiêng vẫn như nhau. Đi theo hướng trục $y$ cũng vậy. Mỗi nhát cắt mặt phẳng song song với mặt $(Oxz)$ là một đường thẳng — và tất cả các đường ấy **cùng một độ nghiêng**."
+        },
+        {
+          "type": "note",
+          "style": "idea",
+          "title": "Cái bất biến của mặt phẳng",
+          "md": "Mặt phẳng có **hai độ nghiêng không đổi**:\n- theo hướng $x$: $p$ — đi $1$ đơn vị theo $x$ thì $z$ thay đổi $p$;\n- theo hướng $y$: $q$ — đi $1$ đơn vị theo $y$ thì $z$ thay đổi $q$.\n\nĐường thẳng: **một** độ nghiêng. Mặt phẳng: **hai** độ nghiêng."
+        },
+        {
+          "type": "text",
+          "md": "## 3. Bám vào hai độ nghiêng\nĐi từ $M_1$ tới một điểm $M(x;\\,y;\\,z)$ bất kì trên mặt phẳng, ta có thể đi theo hai chặng, cả hai đều nằm trên mặt phẳng:\n- Chặng 1, dọc hướng $x$: đi ngang $x - x_1$, nên $z$ thay đổi $p\\,(x - x_1)$.\n- Chặng 2, dọc hướng $y$: đi ngang $y - y_1$, nên $z$ thay đổi $q\\,(y - y_1)$.\n\nTổng độ thay đổi của $z$ phải bằng đúng $z - z_1$. Vậy:"
+        },
+        {
+          "type": "note",
+          "style": "sum",
+          "title": "Phương trình mặt phẳng — dạng hai độ nghiêng",
+          "md": "$$z - z_1 = p\\,(x - x_1) + q\\,(y - y_1)$$\nSo với đường thẳng ở Bài 2: $\\;y - y_1 = k\\,(x - x_1)$. Chỉ thêm đúng một số hạng cho chiều thứ hai."
+        },
+        {
+          "type": "widget",
+          "name": "plane-3d",
+          "caption": "Kéo hình để xoay. Bấm ▶ cho M chạy trên mặt phẳng: chặng xanh dương đi theo hướng x (độ nghiêng p), chặng xanh lá đi theo hướng y (độ nghiêng q), và z − z₁ luôn bằng p(x − x₁) + q(y − y₁). Kéo thanh «nhấc M» để đưa M ra khỏi mặt phẳng: đẳng thức bị phá vỡ. Mũi tên n là vectơ pháp tuyến — đọc mục 5 để biết nó từ đâu ra."
+        },
+        {
+          "type": "text",
+          "md": "## 4. Tìm hai độ nghiêng từ ba điểm\nBa điểm cho ta đủ thông tin: thay $M_2$ và $M_3$ vào phương trình, được hai phương trình để tìm hai ẩn $p$, $q$.\n\n### Ví dụ\nViết phương trình mặt phẳng qua $M_1(1;\\,0;\\,0)$, $M_2(0;\\,2;\\,0)$, $M_3(0;\\,0;\\,3)$ — chính là ba điểm trong hình động.\n\nDạng hai độ nghiêng tại $M_1$: $\\;z = p\\,(x - 1) + q\\,y.$\n- Thay $M_3(0;\\,0;\\,3)$: $\\;3 = -p$, nên $p = -3$.\n- Thay $M_2(0;\\,2;\\,0)$: $\\;0 = -p + 2q = 3 + 2q$, nên $q = -\\tfrac{3}{2}$.\n\nVậy $z = -3(x-1) - \\tfrac{3}{2}y$. Nhân hai vế với $2$ rồi chuyển vế:\n$$6x + 3y + 2z - 6 = 0.$$\nKiểm tra: $M_1$ cho $6 - 6 = 0$; $M_2$ cho $6 - 6 = 0$; $M_3$ cho $6 - 6 = 0$. Cả ba điểm đều thỏa mãn."
+        },
+        {
+          "type": "text",
+          "md": "## 5. Vectơ pháp tuyến tự xuất hiện\nChuyển vế dạng hai độ nghiêng:\n$$p\\,(x - x_1) + q\\,(y - y_1) - (z - z_1) = 0.$$\nVế trái chính là **tích vô hướng** của vectơ $\\vec n = (p;\\,q;\\,-1)$ với vectơ $\\overrightarrow{M_1M} = (x - x_1;\\,y - y_1;\\,z - z_1)$. Phương trình nói rằng:\n$$\\vec n \\cdot \\overrightarrow{M_1M} = 0,$$\ntức là $\\overrightarrow{M_1M}$ **luôn vuông góc** với $\\vec n$, dù $M$ ở đâu trên mặt phẳng. Hướng của $\\vec n$ — hướng «đứng thẳng» khỏi mặt phẳng — là cái bất biến sâu hơn cả hai độ nghiêng. Đó là **vectơ pháp tuyến**.\n\nTrong ví dụ: $\\vec n = (-3;\\,-\\tfrac32;\\,-1)$, cùng phương với $(6;\\,3;\\,2)$ — đúng bộ hệ số của $6x + 3y + 2z - 6 = 0$."
+        },
+        {
+          "type": "note",
+          "style": "sum",
+          "title": "Phương trình tổng quát",
+          "md": "Mặt phẳng qua $M_1(x_1;\\,y_1;\\,z_1)$ có vectơ pháp tuyến $\\vec n = (a;\\,b;\\,c) \\neq \\vec 0$:\n$$a(x - x_1) + b(y - y_1) + c(z - z_1) = 0 \\iff ax + by + cz + d = 0.$$"
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi",
+          "q": "Mặt phẳng **thẳng đứng**, ví dụ mặt phẳng $x + y = 1$ (song song với trục $Oz$), có viết được ở dạng hai độ nghiêng $z - z_1 = p(x-x_1) + q(y-y_1)$ không? Vì sao?",
+          "a": "**Không.** Trên mặt phẳng thẳng đứng, đứng yên tại một chỗ $(x;\\,y)$ mà $z$ vẫn chạy tùy ý — «độ nghiêng» theo hướng ngang là vô cùng, không có $p$, $q$ nào dùng được. Đây đúng là chuyện $x_1 = x_2$ của đường thẳng đứng ở Bài 2, lên thêm một chiều.\n\nDạng pháp tuyến $a(x-x_1)+b(y-y_1)+c(z-z_1)=0$ thì vẫn dùng được: chỉ cần $c = 0$. Ở đây $\\vec n = (1;\\,1;\\,0)$ và phương trình là $x + y - 1 = 0$."
+        },
+        {
+          "type": "question",
+          "label": "Câu hỏi khám phá",
+          "q": "Không cần giải tìm $p$, $q$, có cách nào lấy ngay vectơ pháp tuyến từ ba điểm không? Gợi ý: $\\vec n$ phải vuông góc với cả $\\overrightarrow{M_1M_2}$ lẫn $\\overrightarrow{M_1M_3}$. Thử với ba điểm của ví dụ.",
+          "a": "Vectơ vuông góc với cả hai vectơ $\\vec u$, $\\vec v$ chính là **tích có hướng** $[\\vec u, \\vec v]$. Với ví dụ: $\\overrightarrow{M_1M_2} = (-1;\\,2;\\,0)$, $\\overrightarrow{M_1M_3} = (-1;\\,0;\\,3)$, nên\n$$\\vec n = \\big(2\\cdot 3 - 0\\cdot 0;\\ \\ 0\\cdot(-1) - (-1)\\cdot 3;\\ \\ (-1)\\cdot 0 - 2\\cdot(-1)\\big) = (6;\\,3;\\,2).$$\nĐúng bộ hệ số $6x + 3y + 2z - 6 = 0$ đã tìm ở mục 4.\n\nViết gọn lại: $M$ nằm trên mặt phẳng khi và chỉ khi ba vectơ $\\overrightarrow{M_1M}$, $\\overrightarrow{M_1M_2}$, $\\overrightarrow{M_1M_3}$ **đồng phẳng**, tức là định thức của chúng bằng $0$. Đó là «anh em ba chiều» của dạng nhân chéo ở Bài 2 — vốn là một định thức $2 \\times 2$."
+        },
+        {
+          "type": "note",
+          "style": "sum",
+          "title": "Tổng kết",
+          "md": "- Tiên đề: ba điểm không thẳng hàng xác định một mặt phẳng.\n- Phương trình mặt phẳng là mối quan hệ giữa $x$, $y$, $z$.\n- Độ nghiêng của mặt phẳng phụ thuộc hướng đi, nhưng theo hướng $x$ và hướng $y$ thì không đổi: $z - z_1 = p(x - x_1) + q(y - y_1)$.\n- Chuyển vế ra $\\vec n \\cdot \\overrightarrow{M_1M} = 0$: vectơ pháp tuyến tự xuất hiện; dạng tổng quát $ax + by + cz + d = 0$ dùng được cho mọi mặt phẳng.\n- Từ ba điểm: $\\vec n = [\\overrightarrow{M_1M_2}, \\overrightarrow{M_1M_3}]$."
+        },
+        {
+          "type": "text",
+          "md": "Bài giảng hôm nay kết thúc tại đây. Đường thẳng có một độ nghiêng, mặt phẳng có hai. Các em thử đoán: trong không gian $n$ chiều, một «siêu phẳng» sẽ có bao nhiêu độ nghiêng — và phương trình của nó trông như thế nào?"
+        }
+      ]
     }
   ]
 }

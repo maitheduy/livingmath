@@ -172,6 +172,13 @@ figcaption{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted
 .ls-snap:hover{background:var(--accent);color:var(--paper)}
 .ls-read{flex:1;min-width:0;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
 .ls-read b.k1{color:var(--sin)} .ls-read b.k2{color:var(--cos)} .ls-read .ok{color:var(--sum);font-weight:600} .ls-read .no{color:var(--accent);font-weight:600}
+.widget canvas.pl{touch-action:none;cursor:grab;height:calc(var(--ph)*.36)}
+.uc-ctl.plc{flex-wrap:wrap;row-gap:.2em}
+.pl-play{border:none;background:var(--accent);color:var(--paper);border-radius:50%;width:2em;height:2em;flex:none}
+.pl-lab{flex:none;color:var(--muted)}
+.pl-lift{flex:1!important;min-width:50px;accent-color:var(--accent)}
+.pl-read{flex:1 1 100%;min-width:0;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.3}
+.pl-read .ok{color:var(--sum);font-weight:600} .pl-read .no{color:var(--accent);font-weight:600}
 .uc-play{border:none;background:var(--accent);color:var(--paper);border-radius:50%;width:2em;height:2em;flex:none}
 .uc-read{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 .uc-read b.s{color:var(--sin)} .uc-read b.c{color:var(--cos)}
@@ -440,7 +447,9 @@ function chapterElements(book, ci) {
       case "image": if (b.url) els.push({ tag: "figure", cls: "img", anchor: a,
         html: `<img alt="${esc(b.caption || "")}" src="${esc(b.url)}">${b.caption ? `<figcaption>${expand(inline(b.caption))}</figcaption>` : ""}` }); break;
       case "widget": els.push({ tag: "figure", cls: "widget", anchor: a,
-        html: (b.name === "line-slope"
+        html: (b.name === "plane-3d"
+              ? `<canvas class="pl"></canvas><div class="uc-ctl plc"><button class="pl-play" title="Cho M chạy trên mặt phẳng">▶</button><label class="pl-lab">nhấc M</label><input class="pl-lift" type="range" min="-150" max="150" step="1" value="0"><span class="pl-read"></span></div>`
+              : b.name === "line-slope"
               ? `<canvas class="ls"></canvas><div class="uc-ctl"><button class="ls-snap" title="Đưa M về đường thẳng">⟋ Về đường thẳng</button><span class="ls-read"></span></div>`
               : `<canvas class="uc"></canvas><div class="uc-ctl"><button class="uc-play" title="Quay">▶</button><input class="uc-range" type="range" min="-360" max="1080" step="1"><span class="uc-read"></span></div>`) +
               (b.caption ? `<figcaption>${expand(inline(b.caption))}</figcaption>` : "") }); break;
@@ -616,7 +625,7 @@ function afterRender() {
   $("#tPage").textContent = shown[0] === 0 ? "Bìa sách" : "Trang " + shown.join("–") + " / " + (n - 1);
   $("#prog").style.width = (n > 1 ? (Math.max(...shown) / (n - 1)) * 100 : 0) + "%";
   if (mode === "reader") history.replaceState(null, "", fp > 0 ? "#trang-" + fp : location.pathname + location.search);
-  UC.sync(); LSW.sync(); AP.sync();
+  UC.sync(); LSW.sync(); PLW.sync(); AP.sync();
 }
 function flip(dir) {
   if (busy || !pages.length) return;
@@ -640,7 +649,7 @@ function flip(dir) {
     else { setStatic(null, view); fill(F, view - 1, "right"); fill(Bk, -1, "right"); Bk.className = "page right"; from = -180; to = 0; }
   }
   book.appendChild(leaf);
-  UC.sync(); LSW.sync(); AP.sync();
+  UC.sync(); LSW.sync(); PLW.sync(); AP.sync();
   leaf.style.transform = `rotateY(${from}deg)`;
   leaf.getBoundingClientRect();
   leaf.classList.add("go");
@@ -831,6 +840,81 @@ const LSW = {
     dot(mx, my, 6, A, `M(${mx.toFixed(1).replace(".", ",")}; ${my.toFixed(1).replace(".", ",")})`, 9, -9);
   }
 };
+/* ---------------- Hình động 3D: mặt phẳng qua ba điểm ---------------- */
+const PLW = {
+  // M1, M2, M3 nằm trên ba trục → mặt phẳng 6x + 3y + 2z = 6, tức z = 3 − 3x − 1,5y
+  M1: [1, 0, 0], M2: [0, 2, 0], M3: [0, 0, 3], p: -3, q: -1.5,
+  th: 2.2, el: 0.4, t: 0.6, lift: 0, playing: false, last: 0, drag: null,
+  css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); },
+  M() { // M luôn ở trong tam giác M1M2M3 (tọa độ trọng tâm thay đổi theo t)
+    const a = (1 + .75 * Math.sin(this.t)) / 3, b = (1 + .75 * Math.sin(this.t + 2.1)) / 3, c = 1 - a - b;
+    const P = [0, 1, 2].map(i => a * this.M1[i] + b * this.M2[i] + c * this.M3[i]);
+    P[2] += this.lift; return P;
+  },
+  proj(c) {
+    const w = c.clientWidth, h = c.clientHeight, s = Math.min(w / 4.4, h / 4.5), cx = w * .5, cy = h * .74;
+    const ct = Math.cos(this.th), st = Math.sin(this.th), ce = Math.cos(this.el), se = Math.sin(this.el);
+    return ([x, y, z]) => { const X = x * ct - y * st, Y = x * st + y * ct; return [cx + s * Y, cy - s * (z * ce - X * se)]; };
+  },
+  sync() {
+    $$("canvas.pl").forEach(c => this.draw(c));
+    const [x, y, z] = this.M(), [x1, y1, z1] = this.M1;
+    const L = z - z1, R = this.p * (x - x1) + this.q * (y - y1), ok = Math.abs(L - R) < 1e-6;
+    const f = v => (Math.abs(v) < 5e-3 ? 0 : v).toFixed(2).replace(".", ",");
+    $$(".pl-read").forEach(s => s.innerHTML = `z−z₁ = ${f(L)} &nbsp;${ok ? "=" : "≠"}&nbsp; p(x−x₁)+q(y−y₁) = ${f(R)} &nbsp;` + (ok ? `<span class="ok">✓ M nằm trên mặt phẳng</span>` : `<span class="no">✗ M rời khỏi mặt phẳng</span>`));
+    $$(".pl-lift").forEach(r => { if (+r.value !== Math.round(this.lift * 100)) r.value = Math.round(this.lift * 100); });
+    $$(".pl-play").forEach(b => b.textContent = this.playing ? "❚❚" : "▶");
+  },
+  draw(c) {
+    const W = c.clientWidth, H = c.clientHeight; if (!W || !H) return;
+    const dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    const x = c.getContext("2d"), P = this.proj(c); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    const ink = this.css("--ink"), mu = this.css("--muted"), C = this.css("--cos"), A = this.css("--accent"), G = this.css("--gold"), Sm = this.css("--sum"), ui = this.css("--ui"), serif = this.css("--serif");
+    const line = (a, b, col, wd, dash) => { const [ax, ay] = P(a), [bx, by] = P(b); x.strokeStyle = col; x.lineWidth = wd; x.setLineDash(dash || []); x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke(); x.setLineDash([]); };
+    const txt = (pt, s, col, dx = 4, dy = -4, font) => { const [px, py] = P(pt); x.fillStyle = col; x.font = font || "italic 13px " + serif; x.fillText(s, px + dx, py + dy); };
+    const zOf = (X, Y) => 3 + this.p * X + this.q * Y;
+    // trục tọa độ
+    line([0, 0, 0], [1.9, 0, 0], mu, 1); line([0, 0, 0], [0, 2.9, 0], mu, 1); line([0, 0, 0], [0, 0, 3.7], mu, 1);
+    txt([1.95, 0, 0], "x", mu, -4, 12); txt([0, 3, 0], "y", mu); txt([0, 0, 3.8], "z", mu, -4, 0); txt([0, 0, 0], "O", mu, -14, 12);
+    // mảnh mặt phẳng (rộng hơn tam giác), lưới song song Ox và Oy: mỗi nét là một đường có độ nghiêng không đổi
+    const patch = [[-.2, -.3], [1.3, -.3], [1.3, 2.4], [-.2, 2.4]].map(([X, Y]) => [X, Y, zOf(X, Y)]);
+    x.beginPath(); patch.forEach((pt, i) => { const [px, py] = P(pt); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.closePath();
+    x.fillStyle = G; x.globalAlpha = .14; x.fill(); x.globalAlpha = .35;
+    for (let X = -.2; X <= 1.31; X += .3) line([X, -.3, zOf(X, -.3)], [X, 2.4, zOf(X, 2.4)], G, .8);
+    for (let Y = -.3; Y <= 2.41; Y += .3) line([-.2, Y, zOf(-.2, Y)], [1.3, Y, zOf(1.3, Y)], G, .8);
+    x.globalAlpha = 1;
+    // tam giác M1M2M3
+    x.beginPath(); [this.M1, this.M2, this.M3].forEach((pt, i) => { const [px, py] = P(pt); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.closePath();
+    x.fillStyle = G; x.globalAlpha = .28; x.fill(); x.globalAlpha = 1; x.strokeStyle = G; x.lineWidth = 1.6; x.stroke();
+    // từ M1 đến M trên mặt phẳng: đi dọc hướng x (độ nghiêng p), rồi dọc hướng y (độ nghiêng q)
+    const M = this.M(), Mp = [M[0], M[1], M[2] - this.lift], [x1, y1, z1] = this.M1;
+    const Aq = [M[0], y1, z1 + this.p * (M[0] - x1)];
+    line(this.M1, Aq, C, 3); line(Aq, Mp, Sm, 3);
+    txt([(this.M1[0] + Aq[0]) / 2, 0, (this.M1[2] + Aq[2]) / 2], "p", C, -12, 12, "bold italic 13px " + serif);
+    txt([(Aq[0] + Mp[0]) / 2, (Aq[1] + Mp[1]) / 2, (Aq[2] + Mp[2]) / 2], "q", Sm, 4, -5, "bold italic 13px " + serif);
+    line(Mp, [Mp[0], Mp[1], 0], mu, 1, [3, 4]);
+    if (Math.abs(this.lift) > 1e-6) line(Mp, M, A, 2.2, [4, 3]);
+    // vectơ pháp tuyến (hướng lên): n ∥ (−p; −q; 1) = (3; 1,5; 1)
+    const G0 = [1 / 3, 2 / 3, 1], nn = Math.hypot(this.p, this.q, 1), Nn = [-this.p / nn, -this.q / nn, 1 / nn].map(v => v * 1.25);
+    const tip = G0.map((v, i) => v + Nn[i]); line(G0, tip, A, 2);
+    const [tx, ty] = P(tip), [gx, gy] = P(G0), ang = Math.atan2(ty - gy, tx - gx);
+    x.fillStyle = A; x.beginPath(); x.moveTo(tx, ty); x.lineTo(tx - 9 * Math.cos(ang - .4), ty - 9 * Math.sin(ang - .4)); x.lineTo(tx - 9 * Math.cos(ang + .4), ty - 9 * Math.sin(ang + .4)); x.fill();
+    txt(tip, "n", A, 5, 0, "bold italic 13px " + serif);
+    const dot = (pt, r, col, lab, dx, dy) => { const [px, py] = P(pt); x.fillStyle = col; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); if (lab) txt(pt, lab, ink, dx, dy); };
+    dot(this.M1, 4, ink, "M₁", -18, 14); dot(this.M2, 4, ink, "M₂", 6, 14); dot(this.M3, 4, ink, "M₃", 7, 4);
+    const [mx, my] = P(M); x.fillStyle = A; x.globalAlpha = .18; x.beginPath(); x.arc(mx, my, 12, 0, 7); x.fill(); x.globalAlpha = 1;
+    dot(M, 5.5, A, "M", 8, -8);
+    x.fillStyle = mu; x.font = "10px " + ui; x.textAlign = "right"; x.fillText("kéo để xoay", W - 6, 12); x.textAlign = "left";
+  },
+  toggle() { this.playing = !this.playing; this.last = performance.now(); if (this.playing) requestAnimationFrame(t => this.tick(t)); this.sync(); },
+  tick(t) { if (!this.playing) return; this.t += Math.min(50, t - this.last) * .0012; this.last = t; this.sync(); requestAnimationFrame(tt => this.tick(tt)); }
+};
+document.addEventListener("pointerdown", e => { const c = e.target.closest && e.target.closest("canvas.pl"); if (!c) return; PLW.drag = { x: e.clientX, y: e.clientY, th: PLW.th, el: PLW.el }; try { c.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+document.addEventListener("pointermove", e => { const d = PLW.drag; if (!d) return; PLW.th = d.th + (e.clientX - d.x) * .012; PLW.el = Math.max(-.2, Math.min(1.2, d.el + (e.clientY - d.y) * .008)); PLW.sync(); });
+["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, () => { PLW.drag = null; }));
+document.addEventListener("input", e => { if (e.target.classList.contains("pl-lift")) { PLW.lift = +e.target.value / 100; PLW.sync(); } });
+
 document.addEventListener("pointerdown", e => { const c = e.target.closest && e.target.closest("canvas.ls"); if (!c) return; LSW.drag = c; try { c.setPointerCapture(e.pointerId); } catch (_) {} LSW.setFrom(c, e.clientX, e.clientY); e.preventDefault(); });
 document.addEventListener("pointermove", e => { if (LSW.drag) LSW.setFrom(LSW.drag, e.clientX, e.clientY); });
 ["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, () => { LSW.drag = null; }));
@@ -948,6 +1032,7 @@ $("#stagewrap").addEventListener("click", e => {
     MATH = MATH || []; openModal(`<h3>${esc(b.label || "Câu hỏi")} — Gợi ý</h3>${mdHTML(b.q)}<hr style="border:none;border-top:1px solid var(--line);margin:12px 0">${mdHTML(b.a)}`); return; }
   if (t.closest(".uc-play")) { UC.toggle(); return; }
   if (t.closest(".ls-snap")) { LSW.snap(); return; }
+  if (t.closest(".pl-play")) { PLW.toggle(); return; }
   if (t.closest(INTERACTIVE)) return;
   const pg = t.closest(".page"); if (!pg) return;
   if (spread) flip(pg.classList.contains("left") ? -1 : 1);
@@ -978,7 +1063,7 @@ function applyTheme() {
   const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper") : prefs.theme;
   document.documentElement.dataset.theme = t;
   document.documentElement.dataset.paper = paperStyle();
-  LSW.sync();
+  LSW.sync(); PLW.sync();
   UC.sync();
 }
 const PAPERS = { cream: "Kem (hiện tại)", aged: "Giấy cũ ngả vàng", school: "Giấy học trò" };
@@ -1126,7 +1211,7 @@ function blockEditor(b, i) {
     case "image": body = `<label class="fl">Liên kết ảnh (https://…)</label><input class="in" ${k("url")} value="${esc(b.url)}">
         <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">
         <div class="pv">${pvHTML(b)}</div><div class="hint">Mẹo: tải ảnh vào thư mục <code>img/</code> của kho GitHub rồi dùng đường dẫn <code>img/ten-anh.png</code>.</div>`; break;
-    case "widget": body = `<label class="fl">Hình động</label><select class="sel" ${k("name")}>${[["unit-circle", "Đường tròn đơn vị — sin, cos là bóng của chuyển động quay"], ["line-slope", "Độ nghiêng không đổi — kéo điểm M trên đường thẳng"]].map(([v, t]) => `<option value="${v}" ${(b.name || "unit-circle") === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+    case "widget": body = `<label class="fl">Hình động</label><select class="sel" ${k("name")}>${[["unit-circle", "Đường tròn đơn vị — sin, cos là bóng của chuyển động quay"], ["line-slope", "Độ nghiêng không đổi — kéo điểm M trên đường thẳng"], ["plane-3d", "Mặt phẳng trong không gian — hai độ nghiêng, xoay 3D"]].map(([v, t]) => `<option value="${v}" ${(b.name || "unit-circle") === v ? "selected" : ""}>${t}</option>`).join("")}</select>
         <label class="fl">Chú thích</label><input class="in" ${k("caption")} value="${esc(b.caption || "")}">`; break;
   }
   return `<div class="blk"><div class="blk-h">${BT[b.type] || b.type}<span class="sp"></span>
