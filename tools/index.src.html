@@ -193,6 +193,23 @@ figcaption{font-family:var(--ui);font-size:calc(var(--fs)*.68);color:var(--muted
 .cv-new{font-family:var(--ui);font-size:calc(var(--fs)*.68);margin-top:.8em;background:rgba(201,164,92,.15);border-radius:12px;padding:.35em .9em;cursor:pointer}
 .cv-new:hover{background:rgba(201,164,92,.3)}
 
+/* Trang kết thúc — luôn ở cuối sách */
+.end-in{position:absolute;inset:calc(var(--ph)*.07) calc(var(--pw)*.1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);color:var(--ink)}
+.end-in svg{width:34%;max-width:170px;margin-bottom:6%}
+.end-in .orb{transform-origin:0 0;animation:orbit 9s linear infinite}
+@keyframes orbit{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.end-in .orb{animation:none}}
+.end-k{font-family:var(--ui);font-size:calc(var(--fs)*.66);letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:.8em}
+.end-t{font-size:calc(var(--fs)*1.55);font-style:italic;line-height:1.3;max-width:92%;text-wrap:balance}
+.end-t::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 2.4s steps(4,end) infinite;vertical-align:bottom}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+.end-rule{width:38%;border:none;border-top:1px solid var(--line);margin:1.3em auto}
+.end-m{font-family:var(--ui);font-size:calc(var(--fs)*.7);color:var(--muted);line-height:1.6}
+.end-btns{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;margin-top:1.4em}
+.end-btns button{font-family:var(--ui);font-size:calc(var(--fs)*.7);border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:14px;padding:.25em .9em}
+.end-btns button:hover{background:var(--accent);color:var(--paper)}
+.end-sig{margin-top:auto;font-family:var(--ui);font-size:calc(var(--fs)*.66);color:var(--muted);letter-spacing:.06em}
+
 /* Ngăn kéo mục lục */
 .drawer{position:fixed;inset:0;z-index:50;display:flex}
 .drawer .scrim{flex:1;background:rgba(0,0,0,.45)}
@@ -535,13 +552,34 @@ function paginate(book) {
     chapterElements(book, ci).forEach(place);
     commit();
   });
+  // Trang kết thúc: luôn là trang cuối cùng của sách
+  pages.push({ kind: "end", html: endPage(book), anchor: "end" });
   pages.forEach(p => { if (p.kind === "toc") p.html = p.html.replace(/data-pn="([^"]*)">000</g, (m, id) => `data-pn="${id}">${chapterStart[id] ?? ""}<`); });
   meas.innerHTML = "";
+}
+const END_TEXT = "Sách sống sẽ còn được update liên tục";
+function endPage(book) {
+  const last = [...book.chapters].reverse().find(c => !c.kicker) || book.chapters[book.chapters.length - 1];
+  const n = book.chapters.filter(c => !c.kicker).length;
+  return `<div class="end-in">
+    <svg viewBox="-60 -60 120 120" fill="none" stroke="var(--gold)" stroke-width="1.6">
+      <line x1="-56" y1="0" x2="56" y2="0" stroke="var(--line)"/><line x1="0" y1="-56" x2="0" y2="56" stroke="var(--line)"/>
+      <path d="M44 0 A44 44 0 1 0 31.1 31.1" /><path d="M31.1 31.1 A44 44 0 0 0 44 0" stroke-dasharray="3 5"/>
+      <g class="orb"><circle cx="44" cy="0" r="4.5" fill="var(--accent)" stroke="none"/></g>
+    </svg>
+    <div class="end-k">Hết phần đã viết</div>
+    <div class="end-t">${esc(book.endText || END_TEXT)}</div>
+    <hr class="end-rule">
+    <div class="end-m">Cập nhật lần cuối: ${esc(fmtDate(book.updated || today()))} · ${n} bài${last ? `<br>Bài mới nhất: ${esc(last.title)}` : ""}</div>
+    <div class="end-btns"><button data-goto="1">☰ Về Mục lục</button>${last ? `<button data-go="${esc(last.id)}">Đọc bài mới nhất</button>` : ""}<button data-goto="0">Về bìa sách</button></div>
+    <div class="end-sig">${esc(book.author || "")}</div>
+  </div>`;
 }
 function pageMarkup(i) {
   const p = pages[i];
   if (!p) return { cls: "void", html: "" };
   if (p.kind === "cover") return { cls: "cover", html: p.html };
+  if (p.kind === "end") return { cls: "endpage", html: p.html };
   return { cls: "", html: shell(p.head || esc(BOOK.title), p.html, i) };
 }
 
@@ -810,10 +848,11 @@ function toast(msg, ms = 3200) { const t = $("#toast"); t.textContent = msg; t.h
 function openYouTube(id) { openModal(`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`, "video"); }
 
 /* ---------------- Tương tác với trang sách ---------------- */
-const INTERACTIVE = "a,button,input,canvas,select,textarea,iframe,.media,.yt,.widget,.cv-new,[data-go]";
+const INTERACTIVE = "[data-goto],a,button,input,canvas,select,textarea,iframe,.media,.yt,.widget,.cv-new,[data-go]";
 $("#stagewrap").addEventListener("click", e => {
   if (busy) return;
   const t = e.target;
+  const gt = t.closest("[data-goto]"); if (gt) { goPage(+gt.dataset.goto); return; }
   const go = t.closest("[data-go]"); if (go) { e.preventDefault(); goChapter(go.dataset.go); return; }
   if (t.closest(".ap-seek")) return;
   const au = t.closest("[data-audio]"); if (au) { if (!AP.failed || au.dataset.audio !== AP.url) AP.toggle(au); return; }
@@ -873,6 +912,7 @@ function openDrawer() {
     <button class="dl" data-pg="1">Mục lục<span class="pg">1</span></button>
     ${b.chapters.map((c, ci) => `<button class="dl" data-pg="${chapterStart[c.id]}"><span class="pg">${chapterStart[c.id]}</span>${esc(chapterKicker(b, ci))}: ${esc(c.title)}${isNew(c.date) ? '<span class="badge">Mới</span>' : ""}<small>${esc(fmtDate(c.date))}</small></button>`).join("")}
     <div class="opts">${["Nhỏ", "Vừa", "Lớn", "Rất lớn"].map((s, i) => `<button data-fs="${i}" class="${prefs.fs === i ? "on" : ""}">${s}</button>`).join("")}</div>
+    <button class="dl" data-pg="${pages.length - 1}">Trang kết thúc<span class="pg">${pages.length - 1}</span></button>
     <div class="swatches">${Object.entries(PAPERS).map(([k, s]) => `<button class="sw ${paperStyle() === k ? "on" : ""}" data-pp="${k}"><i></i><span>${s}</span></button>`).join("")}</div>
     <div class="opts"><button data-snd="1" class="${prefs.sound ? "on" : ""}">🔊 Tiếng lật trang</button><button data-snd="0" class="${prefs.sound ? "" : "on"}">🔇 Im lặng</button></div>
     <div class="opts">${[["paper", "☀ Ban ngày"], ["night", "☾ Ban đêm"], ["auto", "Theo hệ thống"]].map(([k, s]) => `<button data-th="${k}" class="${prefs.theme === k ? "on" : ""}">${s}</button>`).join("")}</div>
@@ -937,6 +977,7 @@ function renderDesk() {
         <label class="fl">Phụ đề</label><input class="in" data-k="book.subtitle" value="${esc(DRAFT.subtitle || "")}">
         <label class="fl">Tác giả</label><input class="in" data-k="book.author" value="${esc(DRAFT.author || "")}">
         <label class="fl">Lời đề trên bìa</label><input class="in" data-k="book.tagline" value="${esc(DRAFT.tagline || "")}">
+        <label class="fl">Dòng chữ trang kết thúc</label><input class="in" data-k="book.endText" value="${esc(DRAFT.endText || END_TEXT)}">
         <label class="fl">Nền giấy mặc định cho độc giả</label><select class="sel" data-k="book.paper">${Object.entries(PAPERS).map(([k, s]) => `<option value="${k}" ${(DRAFT.paper || "cream") === k ? "selected" : ""}>${s}</option>`).join("")}</select>
         <div class="hint">Độc giả vẫn tự đổi được bằng nút ▤.</div>
       </div>
